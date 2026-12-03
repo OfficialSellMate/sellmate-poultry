@@ -1,744 +1,780 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#123c2b">
-  <title>SellMate Poultry</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123c2b">
+<title>SellMate Poultry</title>
 
-  <style>
-    :root {
-      --green: #123c2b;
-      --light: #eaf4ed;
-      --gold: #e9b949;
-      --text: #18251e;
-      --muted: #718078;
-      --white: #ffffff;
-      --border: #e4eae5;
-      --red: #c33c3c;
-    }
+<style>
+:root {
+  --green:#123c2b;
+  --gold:#e9b949;
+  --light:#eaf4ed;
+  --text:#18251e;
+  --muted:#718078;
+  --border:#e4eae5;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:#f4f7f4;
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+button,input,select {font:inherit}
+button {cursor:pointer;border:0}
+.hidden {display:none!important}
 
-    * { box-sizing: border-box; }
+.topbar {
+  background:var(--green);
+  color:white;
+  padding:20px 16px;
+}
+.topbar-inner {
+  max-width:850px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+.brand {font-size:21px;font-weight:800}
+.brand span {color:var(--gold)}
+.small-muted {font-size:12px;color:#d2dfd6;margin-top:5px}
+.logout {
+  background:#ffffff20;
+  color:white;
+  padding:10px 13px;
+  border-radius:9px;
+}
+main {
+  max-width:850px;
+  margin:auto;
+  padding:20px 15px 45px;
+}
+.welcome {margin:7px 0 20px}
+.welcome h2 {margin-bottom:5px;font-size:23px}
+.welcome p {color:var(--muted);margin-top:0;font-size:14px}
 
-    body {
-      margin: 0;
-      background: #f4f7f4;
-      color: var(--text);
-      font-family: Arial, sans-serif;
-    }
-
-    button, input, select { font: inherit; }
-
-    button {
-      cursor: pointer;
-      border: 0;
-    }
-
-    .hidden { display: none !important; }
-
-    .topbar {
-      background: var(--green);
-      color: white;
-      padding: 22px 18px;
-    }
-
-    .topbar-inner {
-      max-width: 850px;
-      margin: auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand {
-      font-size: 21px;
-      font-weight: 800;
-    }
-
-    .brand span { color: var(--gold); }
-
-    .small-muted {
-      font-size: 12px;
-      color: #d2dfd6;
-      margin-top: 5px;
-    }
-
-    .logout {
-      background: #ffffff20;
-      color: white;
-      padding: 10px 13px;
-      border-radius: 9px;
-    }
-
-    main {
-      max-width: 850px;
-      margin: auto;
-      padding: 20px 15px 45px;
-    }
-
-    .welcome {
-      margin: 7px 0 20px;
-    }
-
-    .welcome h2 {
-      margin-bottom: 5px;
-      font-size: 23px;
-    }
-
-    .welcome p {
-      color: var(--muted);
-      margin-top: 0;
-      font-size: 14px;
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-bottom: 22px;
-    }
-
-    .stat, .panel, .auth-card {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 17px;
-      box-shadow: 0 3px 12px #102a1710;
-    }
-
-    .stat-label {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .stat-number {
-      font-size: 28px;
-      font-weight: 800;
-      margin-top: 9px;
-      color: var(--green);
-    }
-
-    .panel { margin-bottom: 17px; }
-
-    .panel h3 {
-      margin: 0 0 15px;
-      font-size: 18px;
-    }
-
-    .field { margin-bottom: 13px; }
-
-    label {
-      display: block;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 7px;
-    }
-
-    input, select {
-      width: 100%;
-      padding: 13px;
-      border: 1px solid #d9e2db;
-      border-radius: 9px;
-      background: white;
-      outline: none;
-    }
-
-    input:focus, select:focus {
-      border-color: #36865a;
-    }
-
-    .primary {
-      background: var(--green);
-      color: white;
-      padding: 13px 17px;
-      border-radius: 9px;
-      font-weight: 700;
-      width: 100%;
-    }
-
-    .primary:disabled {
-      opacity: .6;
-      cursor: wait;
-    }
-
-    .secondary {
-      background: var(--light);
-      color: var(--green);
-      padding: 10px 13px;
-      border-radius: 8px;
-      font-weight: 700;
-    }
-
-    .record {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 13px;
-      margin-top: 10px;
-      background: #fcfdfc;
-    }
-
-    .record strong {
-      display: block;
-      margin-bottom: 5px;
-    }
-
-    .record small {
-      color: var(--muted);
-      line-height: 1.6;
-    }
-
-    .empty {
-      color: var(--muted);
-      font-size: 14px;
-      padding: 10px 0;
-    }
-
-    .message {
-      padding: 12px;
-      border-radius: 9px;
-      margin-bottom: 14px;
-      font-size: 14px;
-      display: none;
-    }
-
-    .message.error {
-      display: block;
-      background: #fff0f0;
-      color: #9d2525;
-    }
-
-    .message.success {
-      display: block;
-      background: #eaf7ed;
-      color: #176b35;
-    }
-
-    .auth-wrap {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .auth-card {
-      width: 100%;
-      max-width: 410px;
-      padding: 25px;
-    }
-
-    .auth-card h1 {
-      color: var(--green);
-      margin-bottom: 6px;
-    }
-
-    .auth-card p {
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.5;
-    }
-
-    .auth-switch {
-      text-align: center;
-      margin-top: 17px;
-      font-size: 14px;
-    }
-
-    .auth-switch button {
-      background: none;
-      color: #267b4b;
-      font-weight: 700;
-    }
-
-    .footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 12px;
-      padding: 20px;
-    }
-
-    @media (min-width: 600px) {
-      .stats { grid-template-columns: repeat(4, 1fr); }
-    }
-  </style>
+.stats {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin-bottom:22px;
+}
+.stat,.panel,.auth-card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:17px;
+  box-shadow:0 3px 12px #102a1710;
+}
+.stat-label {color:var(--muted);font-size:13px}
+.stat-number {
+  font-size:28px;
+  font-weight:800;
+  margin-top:9px;
+  color:var(--green);
+}
+.panel {margin-bottom:17px}
+.panel h3 {margin:0 0 15px;font-size:18px}
+.field {margin-bottom:13px}
+label {
+  display:block;
+  font-size:13px;
+  font-weight:700;
+  margin-bottom:7px;
+}
+input,select {
+  width:100%;
+  padding:13px;
+  border:1px solid #d9e2db;
+  border-radius:9px;
+  background:white;
+  outline:none;
+}
+input:focus,select:focus {border-color:#36865a}
+.primary {
+  background:var(--green);
+  color:white;
+  padding:13px 17px;
+  border-radius:9px;
+  font-weight:700;
+  width:100%;
+}
+.primary:disabled {opacity:.6;cursor:wait}
+.secondary {
+  background:var(--light);
+  color:var(--green);
+  padding:12px 14px;
+  border-radius:9px;
+  font-weight:700;
+  width:100%;
+}
+.cancel {
+  background:#f1f3f1;
+  color:#45534a;
+  padding:12px;
+  border-radius:9px;
+  width:100%;
+  margin-top:8px;
+}
+.record {
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:13px;
+  margin-top:10px;
+  background:#fcfdfc;
+}
+.record strong {display:block;margin-bottom:5px}
+.record small {color:var(--muted);line-height:1.6}
+.empty {color:var(--muted);font-size:14px;padding:10px 0}
+.message {
+  padding:12px;
+  border-radius:9px;
+  margin-bottom:14px;
+  font-size:14px;
+  display:none;
+}
+.message.error {
+  display:block;
+  background:#fff0f0;
+  color:#9d2525;
+}
+.message.success {
+  display:block;
+  background:#eaf7ed;
+  color:#176b35;
+}
+.auth-wrap {
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.auth-card {width:100%;max-width:410px;padding:25px}
+.auth-card h1 {color:var(--green);margin-bottom:6px}
+.auth-card p {color:var(--muted);font-size:14px;line-height:1.5}
+.auth-switch {
+  text-align:center;
+  margin-top:17px;
+  font-size:14px;
+}
+.auth-switch button {
+  background:none;
+  color:#267b4b;
+  font-weight:700;
+}
+.home-label {
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  background:#eaf4ed;
+  color:#123c2b;
+  padding:8px 12px;
+  border-radius:20px;
+  font-size:13px;
+  font-weight:700;
+  margin-bottom:12px;
+}
+.footer {
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  padding:20px;
+}
+@media(min-width:600px) {
+  .stats {grid-template-columns:repeat(4,1fr)}
+}
+</style>
 </head>
 
 <body>
 
-  <section id="authScreen" class="auth-wrap">
-    <div class="auth-card">
-      <div class="brand">SellMate <span>Poultry</span> 🐔</div>
-      <h1 id="authTitle">Welcome back</h1>
-      <p id="authDescription">Sign in to manage your poultry farm.</p>
+<section id="authScreen" class="auth-wrap">
+  <div class="auth-card">
+    <div class="brand">SellMate <span>Poultry</span> 🐔</div>
+    <h1 id="authTitle">Welcome back</h1>
+    <p id="authDescription">Sign in to manage your poultry farm.</p>
 
-      <div id="authMessage" class="message"></div>
+    <div id="authMessage" class="message"></div>
 
-      <form id="authForm">
-        <div id="nameField" class="field hidden">
-          <label for="fullName">Your name</label>
-          <input id="fullName" type="text" placeholder="Enter your name">
+    <form id="authForm">
+      <div id="nameField" class="field hidden">
+        <label for="fullName">Your name</label>
+        <input id="fullName" type="text" placeholder="Enter your name">
+      </div>
+
+      <div class="field">
+        <label for="email">Email address</label>
+        <input id="email" type="email" required placeholder="you@example.com">
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" type="password" required minlength="6"
+          placeholder="At least 6 characters">
+      </div>
+
+      <button id="authButton" class="primary" type="submit">Sign In</button>
+    </form>
+
+    <div class="auth-switch">
+      <span id="switchText">Don't have an account?</span>
+      <button id="switchAuth" type="button">Create account</button>
+    </div>
+  </div>
+</section>
+
+<section id="appScreen" class="hidden">
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <div class="brand">SellMate <span>Poultry</span> 🐔</div>
+        <div class="small-muted">Your farm, under control.</div>
+      </div>
+      <button id="logoutButton" class="logout">Log out</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="welcome">
+      <div class="home-label">🏠 HOME DASHBOARD</div>
+      <h2 id="welcomeName">Farm Dashboard</h2>
+      <p>Welcome to your poultry management dashboard.</p>
+    </div>
+
+    <div id="appMessage" class="message"></div>
+
+    <section class="stats">
+      <div class="stat">
+        <div class="stat-label">Total Pens</div>
+        <div id="totalPens" class="stat-number">0</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Total Birds</div>
+        <div id="totalBirds" class="stat-number">0</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Bird Batches</div>
+        <div id="totalBatches" class="stat-number">0</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Farm Status</div>
+        <div class="stat-number" style="font-size:18px">Active</div>
+      </div>
+    </section>
+
+    <!-- POULTRY PENS -->
+    <section class="panel">
+      <h3>🏠 My Poultry Pens</h3>
+
+      <button id="addPenButton" class="secondary hidden" type="button">
+        ＋ Add a new pen
+      </button>
+
+      <form id="penForm">
+        <div class="field">
+          <label for="penName">Pen name</label>
+          <input id="penName" required maxlength="60"
+            placeholder="e.g. Pen 1">
         </div>
 
         <div class="field">
-          <label for="email">Email address</label>
-          <input id="email" type="email" required placeholder="you@example.com">
+          <label for="penCapacity">Pen capacity (maximum birds)</label>
+          <input id="penCapacity" type="number" min="1" step="1"
+            required placeholder="e.g. 500">
         </div>
 
-        <div class="field">
-          <label for="password">Password</label>
-          <input id="password" type="password" required minlength="6" placeholder="At least 6 characters">
-        </div>
+        <button id="penButton" class="primary" type="submit">
+          Save Poultry Pen
+        </button>
 
-        <button id="authButton" class="primary" type="submit">Sign In</button>
+        <button id="cancelPenButton" class="cancel hidden" type="button">
+          Cancel
+        </button>
       </form>
 
-      <div class="auth-switch">
-        <span id="switchText">Don't have an account?</span>
-        <button id="switchAuth" type="button">Create account</button>
-      </div>
+      <div id="pensList" class="empty">Loading pens...</div>
+    </section>
+
+    <!-- BIRD BATCHES -->
+    <section class="panel">
+      <h3>🐣 My Bird Batches</h3>
+
+      <button id="addBatchButton" class="secondary hidden" type="button">
+        ＋ Register a new batch
+      </button>
+
+      <form id="batchForm">
+        <div class="field">
+          <label for="batchName">Batch name</label>
+          <input id="batchName" required maxlength="60"
+            placeholder="e.g. Broiler Batch A">
+        </div>
+
+        <div class="field">
+          <label for="birdType">Bird type</label>
+          <select id="birdType" required>
+            <option value="">Choose bird type</option>
+            <option>Broiler</option>
+            <option>Layer</option>
+            <option>Noiler</option>
+            <option>Cockerel</option>
+            <option>Turkey</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="batchPen">Choose poultry pen</label>
+          <select id="batchPen" required>
+            <option value="">Create a pen first</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="birdQuantity">Number of birds</label>
+          <input id="birdQuantity" type="number" min="1" step="1"
+            required placeholder="e.g. 200">
+        </div>
+
+        <div class="field">
+          <label for="arrivalDate">Arrival date</label>
+          <input id="arrivalDate" type="date" required>
+        </div>
+
+        <button id="batchButton" class="primary" type="submit">
+          Register Bird Batch
+        </button>
+
+        <button id="cancelBatchButton" class="cancel hidden" type="button">
+          Cancel
+        </button>
+      </form>
+
+      <div id="batchesList" class="empty">Loading batches...</div>
+    </section>
+
+    <div class="footer">
+      SellMate Poultry · Farm management made easier.
     </div>
-  </section>
+  </main>
+</section>
 
-  <section id="appScreen" class="hidden">
-    <header class="topbar">
-      <div class="topbar-inner">
-        <div>
-          <div class="brand">SellMate <span>Poultry</span> 🐔</div>
-          <div class="small-muted">Your farm, under control.</div>
-        </div>
-        <button id="logoutButton" class="logout">Log out</button>
+<script type="module">
+import { initializeApp } from
+  "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  onAuthStateChanged,
+  signOut,
+  updateProfile
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  onSnapshot,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCHLupkOE9rNcsXXYlMxSnNM-AkG0EGX-A",
+  authDomain: "sellmate-poultry.firebaseapp.com",
+  projectId: "sellmate-poultry",
+  storageBucket: "sellmate-poultry.firebasestorage.app",
+  messagingSenderId: "392222337529",
+  appId: "1:392222337529:web:98585e53d7564120207528"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let currentUser = null;
+let pens = [];
+let batches = [];
+let stopPensListener = null;
+let stopBatchesListener = null;
+let isRegistering = false;
+let penFormOpenedByUser = false;
+let batchFormOpenedByUser = false;
+
+const $ = id => document.getElementById(id);
+
+function showMessage(id, message, type = "error") {
+  const box = $(id);
+  box.textContent = message;
+  box.className = "message " + type;
+}
+
+function clearMessage(id) {
+  $(id).textContent = "";
+  $(id).className = "message";
+}
+
+function userCollection(name) {
+  return collection(db, "users", currentUser.uid, name);
+}
+
+function cleanText(value) {
+  return String(value ?? "").replace(/[&<>"']/g, character => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[character]);
+}
+
+function closePenForm() {
+  $("penForm").reset();
+  $("penForm").classList.add("hidden");
+  $("addPenButton").classList.remove("hidden");
+  $("cancelPenButton").classList.add("hidden");
+  penFormOpenedByUser = false;
+}
+
+function openPenForm() {
+  $("penForm").reset();
+  $("penForm").classList.remove("hidden");
+  $("addPenButton").classList.add("hidden");
+  $("cancelPenButton").classList.remove("hidden");
+  penFormOpenedByUser = true;
+  $("penName").focus();
+}
+
+function closeBatchForm() {
+  $("batchForm").reset();
+  $("batchForm").classList.add("hidden");
+  $("addBatchButton").classList.remove("hidden");
+  $("cancelBatchButton").classList.add("hidden");
+  batchFormOpenedByUser = false;
+}
+
+function openBatchForm() {
+  $("batchForm").reset();
+  $("batchForm").classList.remove("hidden");
+  $("addBatchButton").classList.add("hidden");
+  $("cancelBatchButton").classList.remove("hidden");
+  batchFormOpenedByUser = true;
+  $("batchName").focus();
+}
+
+function renderDashboard() {
+  $("totalPens").textContent = pens.length;
+  $("totalBatches").textContent = batches.length;
+
+  const birdCount = batches.reduce(
+    (sum, batch) => sum + Number(batch.quantity || 0), 0
+  );
+
+  $("totalBirds").textContent = birdCount.toLocaleString();
+
+  if (pens.length === 0) {
+    $("pensList").innerHTML =
+      '<div class="empty">No pens yet. Create your first pen above.</div>';
+    $("penForm").classList.remove("hidden");
+    $("addPenButton").classList.add("hidden");
+    $("cancelPenButton").classList.add("hidden");
+  } else {
+    $("pensList").innerHTML = pens.map(pen => `
+      <div class="record">
+        <strong>🏠 ${cleanText(pen.name)}</strong>
+        <small>Capacity: ${Number(pen.capacity).toLocaleString()} birds</small>
       </div>
-    </header>
+    `).join("");
 
-    <main>
-      <div class="welcome">
-        <h2 id="welcomeName">Farm Dashboard</h2>
-        <p>Welcome to your poultry management dashboard.</p>
+    if (!penFormOpenedByUser) {
+      $("penForm").classList.add("hidden");
+      $("addPenButton").classList.remove("hidden");
+      $("cancelPenButton").classList.add("hidden");
+    }
+  }
+
+  if (batches.length === 0) {
+    $("batchesList").innerHTML =
+      '<div class="empty">No bird batches registered yet.</div>';
+    $("batchForm").classList.remove("hidden");
+    $("addBatchButton").classList.add("hidden");
+    $("cancelBatchButton").classList.add("hidden");
+  } else {
+    $("batchesList").innerHTML = batches.map(batch => `
+      <div class="record">
+        <strong>🐥 ${cleanText(batch.name)}</strong>
+        <small>
+          Type: ${cleanText(batch.type)}<br>
+          Pen: ${cleanText(batch.penName)}<br>
+          Birds registered: ${Number(batch.quantity).toLocaleString()}<br>
+          Arrival: ${cleanText(batch.arrivalDate)}
+        </small>
       </div>
+    `).join("");
 
-      <div id="appMessage" class="message"></div>
+    if (!batchFormOpenedByUser) {
+      $("batchForm").classList.add("hidden");
+      $("addBatchButton").classList.remove("hidden");
+      $("cancelBatchButton").classList.add("hidden");
+    }
+  }
 
-      <section class="stats">
-        <div class="stat">
-          <div class="stat-label">Total Pens</div>
-          <div id="totalPens" class="stat-number">0</div>
-        </div>
-        <div class="stat">
-          <div class="stat-label">Total Birds</div>
-          <div id="totalBirds" class="stat-number">0</div>
-        </div>
-        <div class="stat">
-          <div class="stat-label">Bird Batches</div>
-          <div id="totalBatches" class="stat-number">0</div>
-        </div>
-        <div class="stat">
-          <div class="stat-label">Farm Status</div>
-          <div class="stat-number" style="font-size:18px">Active</div>
-        </div>
-      </section>
+  const penSelect = $("batchPen");
+  const previousValue = penSelect.value;
 
-      <section class="panel">
-        <h3>🏠 Create a Poultry Pen</h3>
-        <form id="penForm">
-          <div class="field">
-            <label for="penName">Pen name</label>
-            <input id="penName" required maxlength="60" placeholder="e.g. Pen 1">
-          </div>
-          <div class="field">
-            <label for="penCapacity">Pen capacity (maximum birds)</label>
-            <input id="penCapacity" type="number" min="1" step="1" required placeholder="e.g. 500">
-          </div>
-          <button id="penButton" class="primary" type="submit">Save Poultry Pen</button>
-        </form>
-      </section>
+  if (pens.length === 0) {
+    penSelect.innerHTML = '<option value="">Create a pen first</option>';
+    $("batchButton").disabled = true;
+  } else {
+    penSelect.innerHTML =
+      '<option value="">Choose a pen</option>' +
+      pens.map(pen => `
+        <option value="${cleanText(pen.id)}">
+          ${cleanText(pen.name)}
+        </option>
+      `).join("");
 
-      <section class="panel">
-        <h3>🐣 Register a Bird Batch</h3>
-        <form id="batchForm">
-          <div class="field">
-            <label for="batchName">Batch name</label>
-            <input id="batchName" required maxlength="60" placeholder="e.g. Broiler Batch A">
-          </div>
-
-          <div class="field">
-            <label for="birdType">Bird type</label>
-            <select id="birdType" required>
-              <option value="">Choose bird type</option>
-              <option>Broiler</option>
-              <option>Layer</option>
-              <option>Noiler</option>
-              <option>Cockerel</option>
-              <option>Turkey</option>
-              <option>Other</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="batchPen">Choose poultry pen</label>
-            <select id="batchPen" required>
-              <option value="">Create a pen first</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="birdQuantity">Number of birds</label>
-            <input id="birdQuantity" type="number" min="1" step="1" required placeholder="e.g. 200">
-          </div>
-
-          <div class="field">
-            <label for="arrivalDate">Arrival date</label>
-            <input id="arrivalDate" type="date" required>
-          </div>
-
-          <button id="batchButton" class="primary" type="submit">Register Bird Batch</button>
-        </form>
-      </section>
-
-      <section class="panel">
-        <h3>📋 My Poultry Pens</h3>
-        <div id="pensList" class="empty">Loading pens...</div>
-      </section>
-
-      <section class="panel">
-        <h3>🐥 My Bird Batches</h3>
-        <div id="batchesList" class="empty">Loading batches...</div>
-      </section>
-
-      <div class="footer">
-        SellMate Poultry · Farm management made easier.
-      </div>
-    </main>
-  </section>
-
-  <script type="module">
-    import { initializeApp } from
-      "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-
-    import {
-      getAuth,
-      createUserWithEmailAndPassword,
-      signInWithEmailAndPassword,
-      onAuthStateChanged,
-      signOut,
-      updateProfile
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
-    import {
-      getFirestore,
-      collection,
-      addDoc,
-      onSnapshot,
-      serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyCHLupkOE9rNcsXXYlMxSnNM-AkG0EGX-A",
-      authDomain: "sellmate-poultry.firebaseapp.com",
-      projectId: "sellmate-poultry",
-      storageBucket: "sellmate-poultry.firebasestorage.app",
-      messagingSenderId: "392222337529",
-      appId: "1:392222337529:web:98585e53d7564120207528"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-
-    let currentUser = null;
-    let pens = [];
-    let batches = [];
-    let stopPensListener = null;
-    let stopBatchesListener = null;
-    let isRegistering = false;
-
-    const $ = id => document.getElementById(id);
-
-    function showMessage(id, message, type = "error") {
-      const box = $(id);
-      box.textContent = message;
-      box.className = "message " + type;
+    if (pens.some(pen => pen.id === previousValue)) {
+      penSelect.value = previousValue;
     }
 
-    function clearMessage(id) {
-      $(id).textContent = "";
-      $(id).className = "message";
-    }
+    $("batchButton").disabled = false;
+  }
+}
 
-    function userCollection(name) {
-      return collection(db, "users", currentUser.uid, name);
-    }
+function startDataListeners() {
+  if (stopPensListener) stopPensListener();
+  if (stopBatchesListener) stopBatchesListener();
 
-    function cleanText(value) {
-      return String(value ?? "").replace(/[&<>"']/g, character => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-      })[character]);
-    }
+  $("pensList").textContent = "Loading pens...";
+  $("batchesList").textContent = "Loading batches...";
 
-    function renderDashboard() {
-      $("totalPens").textContent = pens.length;
-      $("totalBatches").textContent = batches.length;
+  stopPensListener = onSnapshot(
+    userCollection("pens"),
+    snapshot => {
+      pens = snapshot.docs.map(doc => ({
+        id:doc.id,
+        ...doc.data()
+      }));
+      renderDashboard();
+    },
+    error => showMessage(
+      "appMessage",
+      "Could not load pens: " + error.message
+    )
+  );
 
-      const birdCount = batches.reduce(
-        (sum, batch) => sum + Number(batch.quantity || 0), 0
+  stopBatchesListener = onSnapshot(
+    userCollection("batches"),
+    snapshot => {
+      batches = snapshot.docs.map(doc => ({
+        id:doc.id,
+        ...doc.data()
+      }));
+      renderDashboard();
+    },
+    error => showMessage(
+      "appMessage",
+      "Could not load batches: " + error.message
+    )
+  );
+}
+
+/* LOGIN AND REGISTRATION */
+
+$("switchAuth").addEventListener("click", () => {
+  isRegistering = !isRegistering;
+  clearMessage("authMessage");
+
+  $("authTitle").textContent =
+    isRegistering ? "Create your account" : "Welcome back";
+
+  $("authDescription").textContent = isRegistering
+    ? "Register to start managing your poultry farm."
+    : "Sign in to manage your poultry farm.";
+
+  $("nameField").classList.toggle("hidden", !isRegistering);
+  $("fullName").required = isRegistering;
+
+  $("authButton").textContent =
+    isRegistering ? "Create Account" : "Sign In";
+
+  $("switchText").textContent = isRegistering
+    ? "Already have an account?"
+    : "Don't have an account?";
+
+  $("switchAuth").textContent =
+    isRegistering ? "Sign in" : "Create account";
+});
+
+$("authForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  clearMessage("authMessage");
+
+  const email = $("email").value.trim();
+  const password = $("password").value;
+  const name = $("fullName").value.trim();
+
+  if (isRegistering && !name) {
+    showMessage("authMessage", "Please enter your name.");
+    return;
+  }
+
+  $("authButton").disabled = true;
+  $("authButton").textContent = "Please wait...";
+
+  try {
+    if (isRegistering) {
+      const result = await createUserWithEmailAndPassword(
+        auth,email,password
       );
-
-      $("totalBirds").textContent = birdCount.toLocaleString();
-
-      if (pens.length === 0) {
-        $("pensList").innerHTML =
-          '<div class="empty">No pens yet. Create your first pen above.</div>';
-      } else {
-        $("pensList").innerHTML = pens.map(pen => `
-          <div class="record">
-            <strong>${cleanText(pen.name)}</strong>
-            <small>Capacity: ${Number(pen.capacity).toLocaleString()} birds</small>
-          </div>
-        `).join("");
-      }
-
-      if (batches.length === 0) {
-        $("batchesList").innerHTML =
-          '<div class="empty">No bird batches registered yet.</div>';
-      } else {
-        $("batchesList").innerHTML = batches.map(batch => `
-          <div class="record">
-            <strong>${cleanText(batch.name)}</strong>
-            <small>
-              Type: ${cleanText(batch.type)}<br>
-              Pen: ${cleanText(batch.penName)}<br>
-              Birds registered: ${Number(batch.quantity).toLocaleString()}<br>
-              Arrival: ${cleanText(batch.arrivalDate)}
-            </small>
-          </div>
-        `).join("");
-      }
-
-      const penSelect = $("batchPen");
-      const previousValue = penSelect.value;
-
-      if (pens.length === 0) {
-        penSelect.innerHTML = '<option value="">Create a pen first</option>';
-        $("batchButton").disabled = true;
-      } else {
-        penSelect.innerHTML =
-          '<option value="">Choose a pen</option>' +
-          pens.map(pen => `
-            <option value="${cleanText(pen.id)}">${cleanText(pen.name)}</option>
-          `).join("");
-
-        if (pens.some(pen => pen.id === previousValue)) {
-          penSelect.value = previousValue;
-        }
-
-        $("batchButton").disabled = false;
-      }
+      await updateProfile(result.user,{displayName:name});
+    } else {
+      await signInWithEmailAndPassword(auth,email,password);
     }
+  } catch (error) {
+    showMessage("authMessage",error.message);
+  } finally {
+    $("authButton").disabled = false;
+    $("authButton").textContent =
+      isRegistering ? "Create Account" : "Sign In";
+  }
+});
 
-    function startDataListeners() {
-      if (stopPensListener) stopPensListener();
-      if (stopBatchesListener) stopBatchesListener();
+$("logoutButton").addEventListener("click",async () => {
+  await signOut(auth);
+});
 
-      $("pensList").textContent = "Loading pens...";
-      $("batchesList").textContent = "Loading batches...";
+/* PEN FORM BUTTONS */
 
-      stopPensListener = onSnapshot(
-        userCollection("pens"),
-        snapshot => {
-          pens = snapshot.docs.map(doc => ({
-            id: doc.id,
-            ...doc.data()
-          }));
-          renderDashboard();
-        },
-        error => showMessage("appMessage", "Could not load pens: " + error.message)
-      );
+$("addPenButton").addEventListener("click",openPenForm);
+$("cancelPenButton").addEventListener("click",closePenForm);
 
-      stopBatchesListener = onSnapshot(
-        userCollection("batches"),
-        snapshot => {
-          batches = snapshot.docs.map(doc => ({
-            id: doc.id,
-            ...doc.data()
-          }));
-          renderDashboard();
-        },
-        error => showMessage("appMessage", "Could not load batches: " + error.message)
-      );
-    }
+/* SAVE A PEN */
 
-    $("switchAuth").addEventListener("click", () => {
-      isRegistering = !isRegistering;
-      clearMessage("authMessage");
+$("penForm").addEventListener("submit",async event => {
+  event.preventDefault();
+  clearMessage("appMessage");
 
-      $("authTitle").textContent = isRegistering ? "Create your account" : "Welcome back";
-      $("authDescription").textContent = isRegistering
-        ? "Register to start managing your poultry farm."
-        : "Sign in to manage your poultry farm.";
+  const name = $("penName").value.trim();
+  const capacity = Number($("penCapacity").value);
 
-      $("nameField").classList.toggle("hidden", !isRegistering);
-      $("fullName").required = isRegistering;
-      $("authButton").textContent = isRegistering ? "Create Account" : "Sign In";
-      $("switchText").textContent = isRegistering
-        ? "Already have an account?"
-        : "Don't have an account?";
-      $("switchAuth").textContent = isRegistering ? "Sign in" : "Create account";
+  if (!name || !Number.isSafeInteger(capacity) || capacity < 1) {
+    showMessage("appMessage","Enter a valid pen name and capacity.");
+    return;
+  }
+
+  if (pens.some(pen => pen.name.toLowerCase() === name.toLowerCase())) {
+    showMessage("appMessage","A pen with that name already exists.");
+    return;
+  }
+
+  $("penButton").disabled = true;
+  $("penButton").textContent = "Saving...";
+
+  try {
+    await addDoc(userCollection("pens"),{
+      name,
+      capacity,
+      createdAt:serverTimestamp()
     });
 
-    $("authForm").addEventListener("submit", async event => {
-      event.preventDefault();
-      clearMessage("authMessage");
+    closePenForm();
+    showMessage(
+      "appMessage",
+      "Poultry pen saved successfully! You can add another pen whenever you are ready.",
+      "success"
+    );
+  } catch (error) {
+    showMessage("appMessage","Could not save pen: " + error.message);
+  } finally {
+    $("penButton").disabled = false;
+    $("penButton").textContent = "Save Poultry Pen";
+  }
+});
 
-      const email = $("email").value.trim();
-      const password = $("password").value;
-      const name = $("fullName").value.trim();
+/* BATCH FORM BUTTONS */
 
-      if (isRegistering && !name) {
-        showMessage("authMessage", "Please enter your name.");
-        return;
-      }
+$("addBatchButton").addEventListener("click",openBatchForm);
+$("cancelBatchButton").addEventListener("click",closeBatchForm);
 
-      $("authButton").disabled = true;
-      $("authButton").textContent = "Please wait...";
+/* REGISTER A BIRD BATCH */
 
-      try {
-        if (isRegistering) {
-          const result = await createUserWithEmailAndPassword(auth, email, password);
-          await updateProfile(result.user, { displayName: name });
-        } else {
-          await signInWithEmailAndPassword(auth, email, password);
-        }
-      } catch (error) {
-        showMessage("authMessage", error.message);
-      } finally {
-        $("authButton").disabled = false;
-        $("authButton").textContent = isRegistering ? "Create Account" : "Sign In";
-      }
+$("batchForm").addEventListener("submit",async event => {
+  event.preventDefault();
+  clearMessage("appMessage");
+
+  const name = $("batchName").value.trim();
+  const type = $("birdType").value;
+  const penId = $("batchPen").value;
+  const quantity = Number($("birdQuantity").value);
+  const arrivalDate = $("arrivalDate").value;
+  const pen = pens.find(item => item.id === penId);
+
+  if (!name || !type || !pen || !arrivalDate ||
+      !Number.isSafeInteger(quantity) || quantity < 1) {
+    showMessage(
+      "appMessage",
+      "Please complete all batch details correctly."
+    );
+    return;
+  }
+
+  const alreadyInPen = batches
+    .filter(batch => batch.penId === penId)
+    .reduce((sum,batch) => sum + Number(batch.quantity || 0),0);
+
+  if (alreadyInPen + quantity > Number(pen.capacity)) {
+    showMessage(
+      "appMessage",
+      "This batch would exceed the capacity of " + pen.name +
+      ". Available space: " +
+      Math.max(0,pen.capacity - alreadyInPen) + " birds."
+    );
+    return;
+  }
+
+  $("batchButton").disabled = true;
+  $("batchButton").textContent = "Registering...";
+
+  try {
+    await addDoc(userCollection("batches"),{
+      name,
+      type,
+      penId,
+      penName:pen.name,
+      quantity,
+      arrivalDate,
+      createdAt:serverTimestamp()
     });
 
-    $("logoutButton").addEventListener("click", async () => {
-      await signOut(auth);
-    });
+    closeBatchForm();
+    showMessage(
+      "appMessage",
+      "Bird batch registered successfully! You can register another batch whenever you are ready.",
+      "success"
+    );
+  } catch (error) {
+    showMessage(
+      "appMessage",
+      "Could not register batch: " + error.message
+    );
+  } finally {
+    $("batchButton").disabled = false;
+    $("batchButton").textContent = "Register Bird Batch";
+  }
+});
 
-    $("penForm").addEventListener("submit", async event => {
-      event.preventDefault();
-      clearMessage("appMessage");
+/* AUTHENTICATION STATE */
 
-      const name = $("penName").value.trim();
-      const capacity = Number($("penCapacity").value);
+onAuthStateChanged(auth,user => {
+  currentUser = user;
 
-      if (!name || !Number.isSafeInteger(capacity) || capacity < 1) {
-        showMessage("appMessage", "Enter a valid pen name and capacity.");
-        return;
-      }
-
-      if (pens.some(pen => pen.name.toLowerCase() === name.toLowerCase())) {
-        showMessage("appMessage", "A pen with that name already exists.");
-        return;
-      }
-
-      $("penButton").disabled = true;
-      $("penButton").textContent = "Saving...";
-
-      try {
-        await addDoc(userCollection("pens"), {
-          name,
-          capacity,
-          createdAt: serverTimestamp()
-        });
-
-        $("penForm").reset();
-        showMessage("appMessage", "Poultry pen saved successfully!", "success");
-      } catch (error) {
-        showMessage("appMessage", "Could not save pen: " + error.message);
-      } finally {
-        $("penButton").disabled = false;
-        $("penButton").textContent = "Save Poultry Pen";
-      }
-    });
-
-    $("batchForm").addEventListener("submit", async event => {
-      event.preventDefault();
-      clearMessage("appMessage");
-
-      const name = $("batchName").value.trim();
-      const type = $("birdType").value;
-      const penId = $("batchPen").value;
-      const quantity = Number($("birdQuantity").value);
-      const arrivalDate = $("arrivalDate").value;
-      const pen = pens.find(item => item.id === penId);
-
-      if (!name || !type || !pen || !arrivalDate ||
-          !Number.isSafeInteger(quantity) || quantity < 1) {
-        showMessage("appMessage", "Please complete all batch details correctly.");
-        return;
-      }
-
-      const alreadyInPen = batches
-        .filter(batch => batch.penId === penId)
-        .reduce((sum, batch) => sum + Number(batch.quantity || 0), 0);
-
-      if (alreadyInPen + quantity > Number(pen.capacity)) {
-        showMessage(
-          "appMessage",
-          "This batch would exceed the capacity of " + pen.name +
-          ". Available space: " + Math.max(0, pen.capacity - alreadyInPen) + " birds."
-        );
-        return;
-      }
-
-      $("batchButton").disabled = true;
-      $("batchButton").textContent = "Registering...";
-
-      try {
-        await addDoc(userCollection("batches"), {
-          name,
-          type,
-          penId,
-          penName: pen.name,
-          quantity,
-          arrivalDate,
-          createdAt: serverTimestamp()
-        });
-
-        $("batchForm").reset();
-        showMessage("appMessage", "Bird batch registered successfully!", "success");
-      } catch (error) {
-        showMessage("appMessage", "Could not register batch: " + error.message);
-      } finally {
-        $("batchButton").disabled = false;
-        $("batchButton").textContent = "Register Bird Batch";
-        renderDashboard();
-      }
-    });
-
-    onAuthStateChanged(auth, user => {
-      currentUser = user;
-
-      if (user) {
-        $("authScreen").classList.add("hidden");
-        $("appScreen").classList.remove("hidden");
-        $("welcomeName").textContent =
-          "Welcome, " + (user.displayName || user.email.split("@")[0]);
-
-        startDataListeners();
-      } else {
-        if (stopPensListener) stopPensListener();
-        if (stopBatchesListener) stopBatchesListener();
-
-        pens = [];
-        batches = [];
-        $("appScreen").classList.add("hidden");
-        $("authScreen").classList.remove("hidden");
-      }
-    });
-
-    $("arrivalDate").value = new Date().toISOString().slice(0, 10);
-  </script>
-</body>
-  </html>
-  
+  if (us
