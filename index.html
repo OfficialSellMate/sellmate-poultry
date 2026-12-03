@@ -1,438 +1,436 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#14532d">
-
-  <title>SellMate Poultry | Farm Management</title>
-
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="theme-color" content="#123c2b">
+  <title>SellMate Poultry</title>
 
   <style>
-    * {
-      box-sizing: border-box;
+    :root {
+      --green: #123c2b;
+      --light: #eaf4ed;
+      --gold: #e9b949;
+      --text: #18251e;
+      --muted: #718078;
+      --white: #ffffff;
+      --border: #e4eae5;
+      --red: #c33c3c;
     }
+
+    * { box-sizing: border-box; }
 
     body {
-      font-family: Arial, sans-serif;
-      background: #f4f7f4;
       margin: 0;
+      background: #f4f7f4;
+      color: var(--text);
+      font-family: Arial, sans-serif;
     }
 
-    button, input {
-      font: inherit;
+    button, input, select { font: inherit; }
+
+    button {
+      cursor: pointer;
+      border: 0;
     }
 
-    .page {
-      display: none;
+    .hidden { display: none !important; }
+
+    .topbar {
+      background: var(--green);
+      color: white;
+      padding: 22px 18px;
     }
 
-    .page.active {
-      display: block;
+    .topbar-inner {
+      max-width: 850px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
     }
 
-    .nav-btn.active {
-      color: #15803d;
-      font-weight: bold;
+    .brand {
+      font-size: 21px;
+      font-weight: 800;
     }
 
-    .nav-btn {
-      color: #6b7280;
+    .brand span { color: var(--gold); }
+
+    .small-muted {
+      font-size: 12px;
+      color: #d2dfd6;
+      margin-top: 5px;
     }
 
-    .stat-card {
+    .logout {
+      background: #ffffff20;
+      color: white;
+      padding: 10px 13px;
+      border-radius: 9px;
+    }
+
+    main {
+      max-width: 850px;
+      margin: auto;
+      padding: 20px 15px 45px;
+    }
+
+    .welcome {
+      margin: 7px 0 20px;
+    }
+
+    .welcome h2 {
+      margin-bottom: 5px;
+      font-size: 23px;
+    }
+
+    .welcome p {
+      color: var(--muted);
+      margin-top: 0;
+      font-size: 14px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .stat, .panel, .auth-card {
       background: white;
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 17px;
+      box-shadow: 0 3px 12px #102a1710;
     }
 
-    .auth-input {
+    .stat-label {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .stat-number {
+      font-size: 28px;
+      font-weight: 800;
+      margin-top: 9px;
+      color: var(--green);
+    }
+
+    .panel { margin-bottom: 17px; }
+
+    .panel h3 {
+      margin: 0 0 15px;
+      font-size: 18px;
+    }
+
+    .field { margin-bottom: 13px; }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+
+    input, select {
       width: 100%;
       padding: 13px;
-      border: 1px solid #d1d5db;
-      border-radius: 10px;
+      border: 1px solid #d9e2db;
+      border-radius: 9px;
+      background: white;
       outline: none;
     }
 
-    .auth-input:focus {
-      border-color: #15803d;
-      box-shadow: 0 0 0 2px #dcfce7;
+    input:focus, select:focus {
+      border-color: #36865a;
     }
 
-    button:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
+    .primary {
+      background: var(--green);
+      color: white;
+      padding: 13px 17px;
+      border-radius: 9px;
+      font-weight: 700;
+      width: 100%;
+    }
+
+    .primary:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    .secondary {
+      background: var(--light);
+      color: var(--green);
+      padding: 10px 13px;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+
+    .record {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px;
+      margin-top: 10px;
+      background: #fcfdfc;
+    }
+
+    .record strong {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .record small {
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .empty {
+      color: var(--muted);
+      font-size: 14px;
+      padding: 10px 0;
+    }
+
+    .message {
+      padding: 12px;
+      border-radius: 9px;
+      margin-bottom: 14px;
+      font-size: 14px;
+      display: none;
+    }
+
+    .message.error {
+      display: block;
+      background: #fff0f0;
+      color: #9d2525;
+    }
+
+    .message.success {
+      display: block;
+      background: #eaf7ed;
+      color: #176b35;
+    }
+
+    .auth-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 410px;
+      padding: 25px;
+    }
+
+    .auth-card h1 {
+      color: var(--green);
+      margin-bottom: 6px;
+    }
+
+    .auth-card p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .auth-switch {
+      text-align: center;
+      margin-top: 17px;
+      font-size: 14px;
+    }
+
+    .auth-switch button {
+      background: none;
+      color: #267b4b;
+      font-weight: 700;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 20px;
+    }
+
+    @media (min-width: 600px) {
+      .stats { grid-template-columns: repeat(4, 1fr); }
     }
   </style>
 </head>
 
-<body class="min-h-screen text-gray-800">
+<body>
 
-  <!-- LOGIN AND REGISTRATION -->
-  <section id="authScreen"
-    class="min-h-screen flex items-center justify-center p-5">
+  <section id="authScreen" class="auth-wrap">
+    <div class="auth-card">
+      <div class="brand">SellMate <span>Poultry</span> 🐔</div>
+      <h1 id="authTitle">Welcome back</h1>
+      <p id="authDescription">Sign in to manage your poultry farm.</p>
 
-    <div class="bg-white rounded-2xl shadow-lg p-6 w-full max-w-md">
+      <div id="authMessage" class="message"></div>
 
-      <div class="text-center mb-7">
-        <div class="text-5xl mb-3">🐔</div>
-
-        <h1 class="text-3xl font-bold text-green-800">
-          SellMate Poultry
-        </h1>
-
-        <p class="text-gray-500 text-sm mt-2">
-          Smart poultry farm management
-        </p>
-      </div>
-
-      <div class="flex gap-2 mb-5">
-        <button id="showLogin"
-          class="flex-1 rounded-lg p-3 bg-green-700 text-white font-semibold">
-          Log In
-        </button>
-
-        <button id="showRegister"
-          class="flex-1 rounded-lg p-3 bg-gray-100 text-gray-700 font-semibold">
-          Register
-        </button>
-      </div>
-
-      <h2 id="authTitle" class="text-xl font-bold mb-4">
-        Welcome Back!
-      </h2>
-
-      <form id="authForm" class="space-y-4">
-
-        <div>
-          <label class="block text-sm font-semibold mb-2">
-            Email Address
-          </label>
-
-          <input id="authEmail"
-            class="auth-input"
-            type="email"
-            placeholder="Enter your email"
-            autocomplete="email"
-            required>
+      <form id="authForm">
+        <div id="nameField" class="field hidden">
+          <label for="fullName">Your name</label>
+          <input id="fullName" type="text" placeholder="Enter your name">
         </div>
 
-        <div>
-          <label class="block text-sm font-semibold mb-2">
-            Password
-          </label>
-
-          <input id="authPassword"
-            class="auth-input"
-            type="password"
-            placeholder="At least 6 characters"
-            minlength="6"
-            autocomplete="current-password"
-            required>
+        <div class="field">
+          <label for="email">Email address</label>
+          <input id="email" type="email" required placeholder="you@example.com">
         </div>
 
-        <button id="authSubmit"
-          type="submit"
-          class="w-full bg-green-700 hover:bg-green-800 text-white rounded-lg p-3 font-bold">
-          Log In
-        </button>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" type="password" required minlength="6" placeholder="At least 6 characters">
+        </div>
 
+        <button id="authButton" class="primary" type="submit">Sign In</button>
       </form>
 
-      <p id="authMessage"
-        class="text-sm text-center mt-4"
-        role="status"
-        aria-live="polite">
-      </p>
-
-      <p class="text-xs text-gray-400 text-center mt-6">
-        Secure account access powered by Firebase.
-      </p>
-
+      <div class="auth-switch">
+        <span id="switchText">Don't have an account?</span>
+        <button id="switchAuth" type="button">Create account</button>
+      </div>
     </div>
   </section>
 
-
-  <!-- MAIN APPLICATION -->
-  <div id="appScreen" style="display:none;">
-
-    <!-- HEADER -->
-    <header class="bg-green-800 text-white p-5 shadow">
-
-      <div class="max-w-3xl mx-auto flex justify-between items-center gap-3">
-
+  <section id="appScreen" class="hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
         <div>
-          <h1 class="text-xl font-bold">
-            SellMate Poultry 🐔
-          </h1>
-
-          <p class="text-green-100 text-xs mt-1">
-            Smart Farm Management
-          </p>
+          <div class="brand">SellMate <span>Poultry</span> 🐔</div>
+          <div class="small-muted">Your farm, under control.</div>
         </div>
-
-        <button id="logoutBtn"
-          class="bg-white text-green-800 rounded-lg px-3 py-2 text-sm font-semibold">
-          Sign Out
-        </button>
-
+        <button id="logoutButton" class="logout">Log out</button>
       </div>
-
     </header>
 
-
-    <!-- MAIN CONTENT -->
-    <main class="max-w-3xl mx-auto p-4 pb-28">
-
-      <!-- HOME DASHBOARD -->
-      <section id="dashboard" class="page active">
-
-        <div class="mb-5">
-          <p class="text-gray-500 text-sm">
-            Welcome to your farm
-          </p>
-
-          <h2 class="text-2xl font-bold">
-            Dashboard
-          </h2>
-        </div>
-
-        <div class="grid grid-cols-2 gap-3">
-
-          <div class="stat-card">
-            <p class="text-gray-500 text-sm">Total Birds</p>
-            <h3 class="text-2xl font-bold text-green-700 mt-3">
-              0
-            </h3>
-            <p class="text-xs text-gray-400 mt-1">
-              Birds in your farm
-            </p>
-          </div>
-
-          <div class="stat-card">
-            <p class="text-gray-500 text-sm">Eggs Collected</p>
-            <h3 class="text-2xl font-bold text-green-700 mt-3">
-              0
-            </h3>
-            <p class="text-xs text-gray-400 mt-1">
-              Today's collection
-            </p>
-          </div>
-
-          <div class="stat-card">
-            <p class="text-gray-500 text-sm">Feed Stock</p>
-            <h3 class="text-2xl font-bold text-green-700 mt-3">
-              0 kg
-            </h3>
-            <p class="text-xs text-gray-400 mt-1">
-              Available feed
-            </p>
-          </div>
-
-          <div class="stat-card">
-            <p class="text-gray-500 text-sm">Today's Expenses</p>
-            <h3 class="text-2xl font-bold text-green-700 mt-3">
-              ₦0
-            </h3>
-            <p class="text-xs text-gray-400 mt-1">
-              Farm expenses
-            </p>
-          </div>
-
-        </div>
-
-        <div class="bg-white rounded-2xl shadow-sm p-5 mt-4">
-
-          <h3 class="font-bold text-lg">
-            Profit & Loss
-          </h3>
-
-          <p class="text-sm text-gray-500 mt-1">
-            Your financial summary will appear here.
-          </p>
-
-          <h2 class="text-3xl font-bold text-green-700 mt-4">
-            ₦0.00
-          </h2>
-
-        </div>
-
-        <div class="bg-green-50 border border-green-100 rounded-2xl p-5 mt-4">
-
-          <h3 class="font-bold text-green-800">
-            Welcome to SellMate!
-          </h3>
-
-          <p class="text-sm text-green-700 mt-2">
-            Manage your birds, feed, daily records, sales and farm finances
-            from one place.
-          </p>
-
-        </div>
-
-      </section>
-
-
-      <!-- BIRDS -->
-      <section id="birds" class="page">
-
-        <h2 class="text-2xl font-bold mb-4">
-          Bird Management 🐔
-        </h2>
-
-        <div class="bg-white rounded-2xl p-5 shadow-sm">
-
-          <h3 class="font-bold text-lg">
-            Poultry Batches
-          </h3>
-
-          <p class="text-gray-500 text-sm mt-2">
-            Your poultry batches and pens will appear here.
-          </p>
-
-          <p class="text-3xl font-bold text-green-700 mt-4">
-            0 Birds
-          </p>
-
-        </div>
-
-      </section>
-
-
-      <!-- INVENTORY -->
-      <section id="inventory" class="page">
-
-        <h2 class="text-2xl font-bold mb-4">
-          Farm Store 📦
-        </h2>
-
-        <div class="bg-white rounded-2xl p-5 shadow-sm">
-
-          <h3 class="font-bold text-lg">
-            Feed & Inventory
-          </h3>
-
-          <p class="text-gray-500 text-sm mt-2">
-            Manage feed, medication, vaccines and other farm supplies.
-          </p>
-
-        </div>
-
-      </section>
-
-
-      <!-- RECORDS -->
-      <section id="records" class="page">
-
-        <h2 class="text-2xl font-bold mb-4">
-          Daily Records 📋
-        </h2>
-
-        <div class="bg-white rounded-2xl p-5 shadow-sm">
-
-          <h3 class="font-bold text-lg">
-            Farm Activities
-          </h3>
-
-          <p class="text-gray-500 text-sm mt-2">
-            Daily mortality, feed consumption, water, egg collection
-            and expenses will be recorded here.
-          </p>
-
-        </div>
-
-      </section>
-
-
-      <!-- FINANCE -->
-      <section id="finance" class="page">
-
-        <h2 class="text-2xl font-bold mb-4">
-          Sales & Finance 💰
-        </h2>
-
-        <div class="bg-white rounded-2xl p-5 shadow-sm">
-
-          <h3 class="font-bold text-lg">
-            Financial Records
-          </h3>
-
-          <p class="text-gray-500 text-sm mt-2">
-            Manage egg sales, bird sales, income, expenses
-            and farm profit or loss here.
-          </p>
-
-        </div>
-
-      </section>
-
-    </main>
-
-
-    <!-- BOTTOM NAVIGATION -->
-    <nav class="fixed bottom-0 left-0 right-0 bg-white border-t shadow-lg">
-
-      <div class="max-w-3xl mx-auto grid grid-cols-5 text-center py-3">
-
-        <button class="nav-btn active text-xs"
-          data-page="dashboard">
-          <div class="text-xl">⌂</div>
-          Home
-        </button>
-
-        <button class="nav-btn text-xs"
-          data-page="birds">
-          <div class="text-xl">🐔</div>
-          Birds
-        </button>
-
-        <button class="nav-btn text-xs"
-          data-page="inventory">
-          <div class="text-xl">📦</div>
-          Store
-        </button>
-
-        <button class="nav-btn text-xs"
-          data-page="records">
-          <div class="text-xl">📋</div>
-          Records
-        </button>
-
-        <button class="nav-btn text-xs"
-          data-page="finance">
-          <div class="text-xl">₦</div>
-          Finance
-        </button>
-
+    <main>
+      <div class="welcome">
+        <h2 id="welcomeName">Farm Dashboard</h2>
+        <p>Welcome to your poultry management dashboard.</p>
       </div>
 
-    </nav>
+      <div id="appMessage" class="message"></div>
 
-  </div>
+      <section class="stats">
+        <div class="stat">
+          <div class="stat-label">Total Pens</div>
+          <div id="totalPens" class="stat-number">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Total Birds</div>
+          <div id="totalBirds" class="stat-number">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Bird Batches</div>
+          <div id="totalBatches" class="stat-number">0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Farm Status</div>
+          <div class="stat-number" style="font-size:18px">Active</div>
+        </div>
+      </section>
 
+      <section class="panel">
+        <h3>🏠 Create a Poultry Pen</h3>
+        <form id="penForm">
+          <div class="field">
+            <label for="penName">Pen name</label>
+            <input id="penName" required maxlength="60" placeholder="e.g. Pen 1">
+          </div>
+          <div class="field">
+            <label for="penCapacity">Pen capacity (maximum birds)</label>
+            <input id="penCapacity" type="number" min="1" step="1" required placeholder="e.g. 500">
+          </div>
+          <button id="penButton" class="primary" type="submit">Save Poultry Pen</button>
+        </form>
+      </section>
 
-  <!-- FIREBASE AND APPLICATION JAVASCRIPT -->
+      <section class="panel">
+        <h3>🐣 Register a Bird Batch</h3>
+        <form id="batchForm">
+          <div class="field">
+            <label for="batchName">Batch name</label>
+            <input id="batchName" required maxlength="60" placeholder="e.g. Broiler Batch A">
+          </div>
+
+          <div class="field">
+            <label for="birdType">Bird type</label>
+            <select id="birdType" required>
+              <option value="">Choose bird type</option>
+              <option>Broiler</option>
+              <option>Layer</option>
+              <option>Noiler</option>
+              <option>Cockerel</option>
+              <option>Turkey</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="batchPen">Choose poultry pen</label>
+            <select id="batchPen" required>
+              <option value="">Create a pen first</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="birdQuantity">Number of birds</label>
+            <input id="birdQuantity" type="number" min="1" step="1" required placeholder="e.g. 200">
+          </div>
+
+          <div class="field">
+            <label for="arrivalDate">Arrival date</label>
+            <input id="arrivalDate" type="date" required>
+          </div>
+
+          <button id="batchButton" class="primary" type="submit">Register Bird Batch</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h3>📋 My Poultry Pens</h3>
+        <div id="pensList" class="empty">Loading pens...</div>
+      </section>
+
+      <section class="panel">
+        <h3>🐥 My Bird Batches</h3>
+        <div id="batchesList" class="empty">Loading batches...</div>
+      </section>
+
+      <div class="footer">
+        SellMate Poultry · Farm management made easier.
+      </div>
+    </main>
+  </section>
+
   <script type="module">
-
-    import { initializeApp }
-      from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { initializeApp } from
+      "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
     import {
       getAuth,
       createUserWithEmailAndPassword,
       signInWithEmailAndPassword,
+      onAuthStateChanged,
       signOut,
-      onAuthStateChanged
+      updateProfile
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-    import { getFirestore }
-      from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-
-    // FIREBASE CONFIGURATION
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      onSnapshot,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCHLupkOE9rNcsXXYlMxSnNM-AkG0EGX-A",
@@ -443,275 +441,304 @@
       appId: "1:392222337529:web:98585e53d7564120207528"
     };
 
-
-    // INITIALIZE FIREBASE
-
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
 
+    let currentUser = null;
+    let pens = [];
+    let batches = [];
+    let stopPensListener = null;
+    let stopBatchesListener = null;
+    let isRegistering = false;
 
-    // GET PAGE ELEMENTS
+    const $ = id => document.getElementById(id);
 
-    const authScreen = document.getElementById("authScreen");
-    const appScreen = document.getElementById("appScreen");
+    function showMessage(id, message, type = "error") {
+      const box = $(id);
+      box.textContent = message;
+      box.className = "message " + type;
+    }
 
-    const authForm = document.getElementById("authForm");
-    const emailInput = document.getElementById("authEmail");
-    const passwordInput = document.getElementById("authPassword");
+    function clearMessage(id) {
+      $(id).textContent = "";
+      $(id).className = "message";
+    }
 
-    const authMessage = document.getElementById("authMessage");
-    const authTitle = document.getElementById("authTitle");
-    const authSubmit = document.getElementById("authSubmit");
+    function userCollection(name) {
+      return collection(db, "users", currentUser.uid, name);
+    }
 
-    const showLogin = document.getElementById("showLogin");
-    const showRegister = document.getElementById("showRegister");
+    function cleanText(value) {
+      return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[character]);
+    }
 
+    function renderDashboard() {
+      $("totalPens").textContent = pens.length;
+      $("totalBatches").textContent = batches.length;
 
-    // LOGIN OR REGISTRATION MODE
+      const birdCount = batches.reduce(
+        (sum, batch) => sum + Number(batch.quantity || 0), 0
+      );
 
-    let authMode = "login";
+      $("totalBirds").textContent = birdCount.toLocaleString();
 
-    function setAuthMode(mode) {
-
-      authMode = mode;
-
-      authMessage.textContent = "";
-
-      if (mode === "login") {
-
-        authTitle.textContent = "Welcome Back!";
-        authSubmit.textContent = "Log In";
-
-        passwordInput.autocomplete = "current-password";
-
-        showLogin.className =
-          "flex-1 rounded-lg p-3 bg-green-700 text-white font-semibold";
-
-        showRegister.className =
-          "flex-1 rounded-lg p-3 bg-gray-100 text-gray-700 font-semibold";
-
+      if (pens.length === 0) {
+        $("pensList").innerHTML =
+          '<div class="empty">No pens yet. Create your first pen above.</div>';
       } else {
+        $("pensList").innerHTML = pens.map(pen => `
+          <div class="record">
+            <strong>${cleanText(pen.name)}</strong>
+            <small>Capacity: ${Number(pen.capacity).toLocaleString()} birds</small>
+          </div>
+        `).join("");
+      }
 
-        authTitle.textContent = "Create Your Account";
-        authSubmit.textContent = "Create Account";
+      if (batches.length === 0) {
+        $("batchesList").innerHTML =
+          '<div class="empty">No bird batches registered yet.</div>';
+      } else {
+        $("batchesList").innerHTML = batches.map(batch => `
+          <div class="record">
+            <strong>${cleanText(batch.name)}</strong>
+            <small>
+              Type: ${cleanText(batch.type)}<br>
+              Pen: ${cleanText(batch.penName)}<br>
+              Birds registered: ${Number(batch.quantity).toLocaleString()}<br>
+              Arrival: ${cleanText(batch.arrivalDate)}
+            </small>
+          </div>
+        `).join("");
+      }
 
-        passwordInput.autocomplete = "new-password";
+      const penSelect = $("batchPen");
+      const previousValue = penSelect.value;
 
-        showRegister.className =
-          "flex-1 rounded-lg p-3 bg-green-700 text-white font-semibold";
+      if (pens.length === 0) {
+        penSelect.innerHTML = '<option value="">Create a pen first</option>';
+        $("batchButton").disabled = true;
+      } else {
+        penSelect.innerHTML =
+          '<option value="">Choose a pen</option>' +
+          pens.map(pen => `
+            <option value="${cleanText(pen.id)}">${cleanText(pen.name)}</option>
+          `).join("");
 
-        showLogin.className =
-          "flex-1 rounded-lg p-3 bg-gray-100 text-gray-700 font-semibold";
+        if (pens.some(pen => pen.id === previousValue)) {
+          penSelect.value = previousValue;
+        }
 
+        $("batchButton").disabled = false;
       }
     }
 
-    showLogin.addEventListener("click", () => {
-      setAuthMode("login");
-    });
+    function startDataListeners() {
+      if (stopPensListener) stopPensListener();
+      if (stopBatchesListener) stopBatchesListener();
 
-    showRegister.addEventListener("click", () => {
-      setAuthMode("register");
-    });
+      $("pensList").textContent = "Loading pens...";
+      $("batchesList").textContent = "Loading batches...";
 
+      stopPensListener = onSnapshot(
+        userCollection("pens"),
+        snapshot => {
+          pens = snapshot.docs.map(doc => ({
+            id: doc.id,
+            ...doc.data()
+          }));
+          renderDashboard();
+        },
+        error => showMessage("appMessage", "Could not load pens: " + error.message)
+      );
 
-    // DISPLAY MESSAGES
-
-    function showMessage(message, error = false) {
-
-      authMessage.textContent = message;
-
-      authMessage.className = error
-        ? "text-sm text-center mt-4 text-red-600"
-        : "text-sm text-center mt-4 text-green-700";
-
+      stopBatchesListener = onSnapshot(
+        userCollection("batches"),
+        snapshot => {
+          batches = snapshot.docs.map(doc => ({
+            id: doc.id,
+            ...doc.data()
+          }));
+          renderDashboard();
+        },
+        error => showMessage("appMessage", "Could not load batches: " + error.message)
+      );
     }
 
+    $("switchAuth").addEventListener("click", () => {
+      isRegistering = !isRegistering;
+      clearMessage("authMessage");
 
-    // FRIENDLIER FIREBASE ERROR MESSAGES
+      $("authTitle").textContent = isRegistering ? "Create your account" : "Welcome back";
+      $("authDescription").textContent = isRegistering
+        ? "Register to start managing your poultry farm."
+        : "Sign in to manage your poultry farm.";
 
-    function readableError(error) {
+      $("nameField").classList.toggle("hidden", !isRegistering);
+      $("fullName").required = isRegistering;
+      $("authButton").textContent = isRegistering ? "Create Account" : "Sign In";
+      $("switchText").textContent = isRegistering
+        ? "Already have an account?"
+        : "Don't have an account?";
+      $("switchAuth").textContent = isRegistering ? "Sign in" : "Create account";
+    });
 
-      const messages = {
-        "auth/email-already-in-use":
-          "This email already has an account. Please log in.",
-
-        "auth/invalid-email":
-          "Please enter a valid email address.",
-
-        "auth/weak-password":
-          "Your password is too weak. Use at least 6 characters.",
-
-        "auth/invalid-credential":
-          "Incorrect email or password. Please try again.",
-
-        "auth/user-not-found":
-          "No account was found. Please register first.",
-
-        "auth/wrong-password":
-          "Incorrect password. Please try again.",
-
-        "auth/network-request-failed":
-          "Network problem. Check your internet connection.",
-
-        "auth/too-many-requests":
-          "Too many attempts. Please wait and try again.",
-
-        "auth/operation-not-allowed":
-          "Email and password sign-in is not enabled in Firebase."
-      };
-
-      return messages[error.code] ||
-        "Something went wrong. Please try again.";
-    }
-
-
-    // REGISTER AND LOGIN
-
-    authForm.addEventListener("submit", async (event) => {
-
+    $("authForm").addEventListener("submit", async event => {
       event.preventDefault();
+      clearMessage("authMessage");
 
-      const email = emailInput.value.trim();
-      const password = passwordInput.value;
+      const email = $("email").value.trim();
+      const password = $("password").value;
+      const name = $("fullName").value.trim();
 
-      if (!email || password.length < 6) {
+      if (isRegistering && !name) {
+        showMessage("authMessage", "Please enter your name.");
+        return;
+      }
+
+      $("authButton").disabled = true;
+      $("authButton").textContent = "Please wait...";
+
+      try {
+        if (isRegistering) {
+          const result = await createUserWithEmailAndPassword(auth, email, password);
+          await updateProfile(result.user, { displayName: name });
+        } else {
+          await signInWithEmailAndPassword(auth, email, password);
+        }
+      } catch (error) {
+        showMessage("authMessage", error.message);
+      } finally {
+        $("authButton").disabled = false;
+        $("authButton").textContent = isRegistering ? "Create Account" : "Sign In";
+      }
+    });
+
+    $("logoutButton").addEventListener("click", async () => {
+      await signOut(auth);
+    });
+
+    $("penForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      clearMessage("appMessage");
+
+      const name = $("penName").value.trim();
+      const capacity = Number($("penCapacity").value);
+
+      if (!name || !Number.isSafeInteger(capacity) || capacity < 1) {
+        showMessage("appMessage", "Enter a valid pen name and capacity.");
+        return;
+      }
+
+      if (pens.some(pen => pen.name.toLowerCase() === name.toLowerCase())) {
+        showMessage("appMessage", "A pen with that name already exists.");
+        return;
+      }
+
+      $("penButton").disabled = true;
+      $("penButton").textContent = "Saving...";
+
+      try {
+        await addDoc(userCollection("pens"), {
+          name,
+          capacity,
+          createdAt: serverTimestamp()
+        });
+
+        $("penForm").reset();
+        showMessage("appMessage", "Poultry pen saved successfully!", "success");
+      } catch (error) {
+        showMessage("appMessage", "Could not save pen: " + error.message);
+      } finally {
+        $("penButton").disabled = false;
+        $("penButton").textContent = "Save Poultry Pen";
+      }
+    });
+
+    $("batchForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      clearMessage("appMessage");
+
+      const name = $("batchName").value.trim();
+      const type = $("birdType").value;
+      const penId = $("batchPen").value;
+      const quantity = Number($("birdQuantity").value);
+      const arrivalDate = $("arrivalDate").value;
+      const pen = pens.find(item => item.id === penId);
+
+      if (!name || !type || !pen || !arrivalDate ||
+          !Number.isSafeInteger(quantity) || quantity < 1) {
+        showMessage("appMessage", "Please complete all batch details correctly.");
+        return;
+      }
+
+      const alreadyInPen = batches
+        .filter(batch => batch.penId === penId)
+        .reduce((sum, batch) => sum + Number(batch.quantity || 0), 0);
+
+      if (alreadyInPen + quantity > Number(pen.capacity)) {
         showMessage(
-          "Enter a valid email and a password of at least 6 characters.",
-          true
+          "appMessage",
+          "This batch would exceed the capacity of " + pen.name +
+          ". Available space: " + Math.max(0, pen.capacity - alreadyInPen) + " birds."
         );
         return;
       }
 
-      authSubmit.disabled = true;
+      $("batchButton").disabled = true;
+      $("batchButton").textContent = "Registering...";
 
       try {
+        await addDoc(userCollection("batches"), {
+          name,
+          type,
+          penId,
+          penName: pen.name,
+          quantity,
+          arrivalDate,
+          createdAt: serverTimestamp()
+        });
 
-        if (authMode === "register") {
-
-          showMessage("Creating your account. Please wait...");
-
-          await createUserWithEmailAndPassword(
-            auth,
-            email,
-            password
-          );
-
-        } else {
-
-          showMessage("Signing you in. Please wait...");
-
-          await signInWithEmailAndPassword(
-            auth,
-            email,
-            password
-          );
-
-        }
-
+        $("batchForm").reset();
+        showMessage("appMessage", "Bird batch registered successfully!", "success");
       } catch (error) {
-
-        showMessage(readableError(error), true);
-
+        showMessage("appMessage", "Could not register batch: " + error.message);
       } finally {
-
-        authSubmit.disabled = false;
-
+        $("batchButton").disabled = false;
+        $("batchButton").textContent = "Register Bird Batch";
+        renderDashboard();
       }
-
     });
 
-
-    // AUTHENTICATION STATE
-
-    onAuthStateChanged(auth, (user) => {
+    onAuthStateChanged(auth, user => {
+      currentUser = user;
 
       if (user) {
+        $("authScreen").classList.add("hidden");
+        $("appScreen").classList.remove("hidden");
+        $("welcomeName").textContent =
+          "Welcome, " + (user.displayName || user.email.split("@")[0]);
 
-        authScreen.style.display = "none";
-        appScreen.style.display = "block";
-
-        console.log("User signed in:", user.email);
-
+        startDataListeners();
       } else {
+        if (stopPensListener) stopPensListener();
+        if (stopBatchesListener) stopBatchesListener();
 
-        authScreen.style.display = "flex";
-        appScreen.style.display = "none";
-
-        console.log("No user signed in.");
-
+        pens = [];
+        batches = [];
+        $("appScreen").classList.add("hidden");
+        $("authScreen").classList.remove("hidden");
       }
-
     });
 
-
-    // LOGOUT
-
-    document.getElementById("logoutBtn")
-      .addEventListener("click", async () => {
-
-        try {
-
-          await signOut(auth);
-
-        } catch (error) {
-
-          alert("Unable to sign out. Please try again.");
-
-          console.error(error);
-
-        }
-
-      });
-
-
-    // BOTTOM NAVIGATION
-
-    const navButtons = document.querySelectorAll(".nav-btn");
-    const pages = document.querySelectorAll(".page");
-
-    navButtons.forEach((button) => {
-
-      button.addEventListener("click", () => {
-
-        const selectedPage = button.dataset.page;
-
-        pages.forEach((page) => {
-          page.classList.remove("active");
-        });
-
-        navButtons.forEach((navButton) => {
-          navButton.classList.remove("active");
-        });
-
-        document.getElementById(selectedPage)
-          .classList.add("active");
-
-        button.classList.add("active");
-
-        window.scrollTo({
-          top: 0,
-          behavior: "smooth"
-        });
-
-      });
-
-    });
-
-
-    // MAKE FIREBASE AVAILABLE FOR FUTURE FEATURES
-
-    window.sellMateFirebase = {
-      app,
-      auth,
-      db
-    };
-
-    console.log("SellMate Poultry is ready!");
-
+    $("arrivalDate").value = new Date().toISOString().slice(0, 10);
   </script>
-
 </body>
-          </html>
-          
+  </html>
+  
