@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123c2b">
+<meta name="description" content="SellMate Poultry farm management">
+<title>SellMate Poultry</title>
+<style>
+:root{--g:#123c2b;--g2:#1e7049;--gold:#e9b949;--bg:#f3f7f4;--card:#fff;--ink:#17251d;--muted:#6d7b72;--line:#dfe8e1;--red:#a52c2c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.hidden{display:none!important}
+header{position:sticky;top:0;z-index:10;background:var(--g);color:white;padding:13px 15px;box-shadow:0 3px 12px #0002}.head{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:20px;font-weight:800}.brand span{color:var(--gold)}.sub{font-size:11px;color:#d5e2d9;margin-top:3px}.logout{background:#ffffff20;color:white;padding:9px 12px;border-radius:8px}
+main{max-width:1100px;margin:auto;padding:15px 13px 90px}.nav{position:sticky;top:59px;z-index:8;display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding:8px 0;background:var(--bg)}.nav button{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 2px;color:var(--g);font-size:11px;font-weight:bold}.nav button.active{background:var(--g);color:white}.nav b{display:block;font-size:18px;margin-bottom:3px}
+h2{font-size:23px;margin:10px 0 4px}.muted{color:var(--muted);font-size:12px;line-height:1.5}.badge{display:inline-block;background:#e7f2ea;color:var(--g);padding:4px 8px;border-radius:20px;font-size:10px;font-weight:bold}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:13px 0}.stat,.panel,.auth-card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px;box-shadow:0 3px 12px #102a1709}.stat small{display:block;color:var(--muted);font-size:11px}.stat strong{display:block;color:var(--g);font-size:22px;margin-top:7px;overflow-wrap:anywhere}.panel{margin:12px 0}.panel h3{font-size:16px;margin:0 0 12px}.panelhead{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-bottom:10px}.panelhead h3{margin:0}
+.field{margin:0 0 11px}label{display:block;font-size:12px;font-weight:bold;margin:0 0 5px}input,select,textarea{width:100%;padding:11px;border:1px solid #d3dfd6;border-radius:8px;background:white;color:var(--ink)}textarea{min-height:65px}input:focus,select:focus,textarea:focus{outline:2px solid #b9d8c3}
+.btn{width:100%;padding:11px;border-radius:8px;font-weight:bold}.primary{background:var(--g);color:white}.secondary{background:#e8f2eb;color:var(--g)}.cancel{background:#eff2ef;color:#46534a;margin-top:7px}.danger{background:#fff0f0;color:var(--red)}button:disabled{opacity:.55}
+.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}.record{border:1px solid var(--line);border-radius:9px;padding:11px;margin-top:8px;background:#fcfdfc}.record strong{display:block;margin-bottom:5px}.record small{display:block;color:var(--muted);font-size:11px;line-height:1.65}.empty{color:var(--muted);font-size:12px;padding:12px 0}.msg{display:none;padding:11px;border-radius:8px;margin:10px 0;font-size:12px;line-height:1.5;overflow-wrap:anywhere}.msg.error{display:block;background:#fff0f0;color:#942323}.msg.ok{display:block;background:#e9f7ed;color:#176b35}.note{padding:10px;background:#fff8e8;border:1px solid #f0dfb5;color:#735719;border-radius:8px;font-size:11px;line-height:1.5;margin:9px 0}.alert{padding:12px;background:#fff0f0;color:#982222;border:1px solid #efcaca;border-radius:9px;margin:10px 0;font-size:12px;line-height:1.5}
+.authwrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px}.auth-card{width:100%;max-width:440px;padding:22px}.auth-card h1{color:var(--g);font-size:25px;margin:17px 0 5px}.auth-card p{font-size:13px;color:var(--muted);line-height:1.5}.switch{text-align:center;font-size:13px;margin-top:15px}.switch button{background:none;color:var(--g2);font-weight:bold}.footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
+@media(min-width:650px){.stats{grid-template-columns:repeat(4,1fr)}.nav button{font-size:13px}.nav b{display:inline;margin-right:5px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
+</style>
+</head>
+<body>
+<section id="authScreen" class="authwrap"><div class="auth-card">
+ <div class="brand" style="color:var(--g)">SellMate <span>Poultry</span> 🐔</div>
+ <h1 id="authTitle">Welcome back</h1><p id="authDesc">Sign in to your farm workspace.</p><div id="authMsg" class="msg"></div>
+ <form id="authForm">
+  <div id="nameWrap" class="field hidden"><label>Your full name</label><input id="fullName" maxlength="80" autocomplete="name"></div>
+  <div id="inviteWrap" class="field hidden"><label>Staff invite code</label><input id="inviteCode" maxlength="12" autocapitalize="characters" placeholder="Enter code from your farm owner"></div>
+  <div class="field"><label>Email address</label><input id="email" type="email" required autocomplete="email" placeholder="you@example.com"></div>
+  <div class="field"><label>Password</label><input id="password" type="password" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters"></div>
+  <button id="authSubmit" class="btn primary">Sign In</button>
+ </form>
+ <div class="switch"><span id="switchLabel">New farm owner?</span> <button id="switchAuth" type="button">Create account</button></div>
+ <div class="note">New account creates a farm. Staff must use an invite code generated by the farm owner. Keep your login details private.</div>
+</div></section>
+<section id="appScreen" class="hidden">
+<header><div class="head"><div><div class="brand">SellMate <span>Poultry</span> 🐔</div><div id="farmLabel" class="sub">Farm workspace</div></div><div style="text-align:right"><div id="roleLabel" class="sub"></div><button id="logout" class="logout">Log out</button></div></div></header>
+<main>
+ <div><span id="roleBadge" class="badge"></span><h2 id="welcome">Farm Dashboard</h2><div class="muted">Your poultry farm, organised in one place.</div></div>
+ <div id="appMsg" class="msg"></div>
+ <nav class="nav">
+  <button class="active" data-page="home"><b>🏠</b>Home</button><button data-page="birds"><b>🐔</b>Birds</button><button data-page="store"><b>🏪</b>Store</button><button data-page="records"><b>📝</b>Records</button><button id="financeTab" data-page="finance"><b>💰</b>Finance</button>
+ </nav>
+ <section id="home" class="page">
+  <div id="healthAlerts"></div>
+  <div class="stats">
+   <div class="stat"><small>Active Pens</small><strong id="sPens">0</strong></div><div class="stat"><small>Live Birds</small><strong id="sBirds">0</strong></div><div class="stat"><small>Bird Batches</small><strong id="sBatches">0</strong></div><div class="stat"><small>Store Asset Value</small><strong id="sStock">₦0</strong></div>
+   <div class="stat owner"><small>Total Revenue</small><strong id="sRevenue">₦0</strong></div><div class="stat owner"><small>Consumed & Operating Costs</small><strong id="sCosts">₦0</strong></div><div class="stat owner"><small>Net Result*</small><strong id="sProfit">₦0</strong></div><div class="stat"><small>Daily Logs</small><strong id="sLogs">0</strong></div>
+  </div>
+  <div class="panel"><h3>Farm report</h3><p class="muted">Figures update from saved records. Profit is an operating estimate from recorded revenue and expenses; it is not a full audited account and does not include unrecorded costs or depreciation.</p><button id="whatsapp" class="btn secondary">Send today's summary via WhatsApp</button></div>
+  <div class="panel owner"><h3>Staff invitation</h3><p class="muted">Generate a one-use invite code for an attendant. Share the code privately. It expires after 48 hours.</p><button id="makeInvite" class="btn secondary">Generate staff invite code</button><div id="inviteResult" class="record hidden"></div></div>
+ </section>
+ <section id="birds" class="page hidden">
+  <div class="two">
+   <div class="panel"><div class="panelhead"><h3>🏠 Pens</h3><button id="showPen" class="btn secondary" style="width:auto">＋ Add</button></div>
+    <form id="penForm" class="hidden">
+     <div class="field"><label>Pen name</label><input id="penName" required maxlength="60"></div><div class="field"><label>Bird type</label><select id="penType"><option>Broiler</option><option>Layer</option><option>Noiler</option><option>Cockerel</option><option>Turkey</option><option>Mixed / Other</option></select></div>
+     <div class="field"><label>Opening stock count</label><input id="penOpening" type="number" min="1" step="1" required></div><div class="field"><label>Cost per bird (₦)</label><input id="penCost" type="number" min="0" step="0.01" value="0"></div><div class="field"><label>Stocking date</label><input id="penDate" type="date" required></div>
+     <div class="row"><button class="btn primary">Save pen</button><button type="button" id="cancelPen" class="btn cancel">Cancel</button></div>
+    </form><div id="pensList" class="empty">Loading pens…</div>
+   </div>
+   <div class="panel"><div class="panelhead"><h3>🐣 Batches</h3><button id="showBatch" class="btn secondary" style="width:auto">＋ Register</button></div>
+    <form id="batchForm" class="hidden">
+     <div class="field"><label>Batch name</label><input id="batchName" required maxlength="60"></div><div class="field"><label>Bird type</label><select id="batchType"><option>Broiler</option><option>Layer</option><option>Noiler</option><option>Cockerel</option><option>Turkey</option><option>Other</option></select></div>
+     <div class="field"><label>Pen</label><select id="batchPen" required></select></div><div class="field"><label>Opening birds</label><input id="batchQty" type="number" min="1" step="1" required></div><div class="field"><label>Cost per bird (₦)</label><input id="batchCost" type="number" min="0" step="0.01" value="0"></div><div class="field"><label>Arrival date</label><input id="batchDate" type="date" required></div>
+     <div class="row"><button class="btn primary">Save batch</button><button type="button" id="cancelBatch" class="btn cancel">Cancel</button></div>
+    </form><div id="batchesList" class="empty">Loading batches…</div>
+   </div>
+  </div>
+ </section>
+ <section id="store" class="page hidden">
+  <div class="panel"><div class="panelhead"><h3>🏪 Store inventory</h3><button id="showStock" class="btn secondary owner" style="width:auto">＋ Purchase</button></div>
+   <p class="muted">Unused stock remains an asset. Feed and medicine costs are counted when stock is consumed through a daily record.</p>
+   <div class="stats"><div class="stat"><small>Inventory items</small><strong id="stockCount">0</strong></div><div class="stat"><small>Remaining asset value</small><strong id="stockTotal">₦0</strong></div></div>
+   <form id="stockForm" class="hidden owner">
+    <div class="field"><label>Item name</label><input id="stockName" required maxlength="80"></div><div class="field"><label>Category</label><select id="stockCategory"><option>Feed</option><option>Drugs</option><option>Vaccines</option><option>Equipment</option><option>Other</option></select></div>
+    <div class="field"><label>Quantity purchased</label><input id="stockQty" type="number" min="0.01" step="0.01" required></div><div class="field"><label>Unit (e.g. bags, bottles, pieces)</label><input id="stockUnit" required maxlength="20"></div><div class="field"><label>Unit cost (₦)</label><input id="stockUnitCost" type="number" min="0" step="0.01" required></div><div class="field"><label>Purchase date</label><input id="stockDate" type="date" required></div>
+    <div class="row"><button class="btn primary">Save purchase</button><button type="button" id="cancelStock" class="btn cancel">Cancel</button></div>
+   </form><div id="stockList" class="empty">No inventory yet.</div>
+  </div>
+ </section>
+ <section id="records" class="page hidden">
+  <div class="panel"><div class="panelhead"><h3>📝 Daily pen log</h3><button id="showLog" class="btn secondary" style="width:auto">＋ Add log</button></div>
+   <form id="logForm" class="hidden">
+    <div class="field"><label>Date</label><input id="logDate" type="date" required></div><div class="field"><label>Pen</label><select id="logPen" required></select></div><div class="field"><label>Batch (for accurate flock deduction)</label><select id="logBatch"><option value="">Choose batch</option></select></div>
+    <div class="field"><label>Mortality today</label><input id="logMortality" type="number" min="0" step="1" value="0" required></div><div class="field"><label>Feed stock item used</label><select id="logFeed"><option value="">No feed stock deduction</option></select></div><div class="field"><label>Feed quantity used</label><input id="logFeedQty" type="number" min="0" step="0.01" value="0"></div>
+    <div class="field"><label>Feed intake condition</label><select id="logFeedCondition"><option>Normal</option><option>Low</option><option>High</option></select></div><div class="field"><label>Water intake</label><select id="logWater"><option>Normal</option><option>Low</option><option>High</option></select></div><div class="field"><label>Good egg crates collected</label><input id="logEggs" type="number" min="0" step="1" value="0"></div><div class="field"><label>Cracked/broken eggs (pieces)</label><input id="logBroken" type="number" min="0" step="1" value="0"></div><div class="field"><label>Other daily expenses (₦)</label><input id="logExpense" type="number" min="0" step="0.01" value="0"></div><div class="field"><label>Health observations / treatment</label><textarea id="logNotes" maxlength="500"></textarea></div>
+    <div class="row"><button class="btn primary">Save daily log</button><button type="button" id="cancelLog" class="btn cancel">Cancel</button></div>
+   </form><div id="logsList" class="empty">No daily logs yet.</div>
+  </div>
+  <div class="panel"><h3>🩺 Health warning & symptom checker</h3><p class="muted">This is a basic warning aid, not a diagnosis. Isolate visibly sick birds where practical and contact a qualified poultry veterinarian promptly.</p>
+   <div id="symptoms">
+    <label><input type="checkbox" value="Greenish diarrhoea" style="width:auto"> Greenish diarrhoea</label>
+    <label><input type="checkbox" value="Bloody droppings" style="width:auto"> Bloody droppings</label>
+    <label><input type="checkbox" value="Gasping or coughing" style="width:auto"> Gasping or coughing</label>
+    <label><input type="checkbox" value="Swollen head" style="width:auto"> Swollen head</label>
+    <label><input type="checkbox" value="Sudden egg drop" style="width:auto"> Sudden egg drop</label>
+   </div><button id="checkSymptoms" class="btn secondary" style="margin-top:10px">Check selected signs</button><div id="symptomResult" class="muted" style="margin-top:9px"></div>
+  </div>
+ </section>
+ <section id="finance" class="page hidden">
+  <div class="panel owner"><div class="panelhead"><h3>💰 Sales & finance</h3><div class="row" style="flex:0 0 auto"><button id="showExpense" class="btn secondary" style="width:auto">＋ Expense</button><button id="showSale" class="btn secondary" style="width:auto">＋ Sale</button></div></div>
+   <form id="saleForm" class="hidden">
+    <div class="field"><label>Sale type</label><select id="saleType"><option>Live Birds</option><option>Frozen Birds</option><option>Egg Crates</option><option>Poultry Droppings / Manure</option><option>Empty Feed Sacks</option><option>Other Income</option></select></div>
+    <div class="field"><label>Pen</label><select id="salePen"></select></div><div class="field"><label>Batch (required for live bird sales)</label><select id="saleBatch"><option value="">Select batch if selling live birds</option></select></div>
+    <div class="field"><label>Quantity</label><input id="saleQty" type="number" min="0.01" step="0.01" required></div><div class="field"><label>Unit price (₦)</label><input id="salePrice" type="number" min="0" step="0.01" required></div><div class="field"><label>Buyer name (optional)</label><input id="saleBuyer" maxlength="80"></div><div class="field"><label>Payment status</label><select id="salePayment"><option>Paid</option><option>Credit</option></select></div><div class="field"><label>Date</label><input id="saleDate" type="date" required></div>
+    <div class="row"><button class="btn primary">Save sale</button><button type="button" id="cancelSale" class="btn cancel">Cancel</button></div>
+   </form>
+   <form id="expenseForm" class="hidden">
+    <div class="field"><label>Expense category</label><select id="expenseCategory"><option>Labour</option><option>Transport</option><option>Electricity / fuel</option><option>Veterinary</option><option>Repairs</option><option>Other</option></select></div>
+    <div class="field"><label>Description</label><input id="expenseDescription" required maxlength="120"></div><div class="field"><label>Amount (₦)</label><input id="expenseAmount" type="number" min="0.01" step="0.01" required></div><div class="field"><label>Date</label><input id="expenseDate" type="date" required></div>
+    <div class="row"><button class="btn primary">Save expense</button><button type="button" id="cancelExpense" class="btn cancel">Cancel</button></div>
+   </form>
+   <div class="stats"><div class="stat"><small>Recorded sales</small><strong id="finRevenue">₦0</strong></div><div class="stat"><small>Consumed / operating costs</small><strong id="finCosts">₦0</strong></div><div class="stat"><small>Net operating result</small><strong id="finNet">₦0</strong></div></div><div id="salesList" class="empty">No sales recorded.</div>
+  </div>
+  <div class="panel attendantFinance hidden"><h3>Finance is restricted</h3><p class="muted">Only the farm owner can view sales and financial totals.</p></div>
+ </section>
+ <div class="footer">SellMate Poultry · Keep farm records up to date.</div>
+</main></section>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,onAuthStateChanged,signOut,updateProfile} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,getDoc,getDocs,setDoc,addDoc,onSnapshot,serverTimestamp,runTransaction,writeBatch} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig={apiKey:"AIzaSyCHLupkOE9rNcsXXYlMxSnNM-AkG0EGX-A",authDomain:"sellmate-poultry.firebaseapp.com",projectId:"sellmate-poultry",storageBucket:"sellmate-poultry.firebasestorage.app",messagingSenderId:"392222337529",appId:"1:392222337529:web:98585e53d7564120207528"};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),$=id=>document.getElementById(id);
+let db;
+try{db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})})}
+catch(cacheError){db=getFirestore(app);console.warn("Offline cache could not be enabled in this browser.",cacheError)}
+let user=null,farmId=null,role=null,profile=null,registerMode="owner",unsubs=[];
+let pens=[],batches=[],stock=[],logs=[],sales=[],expenses=[],legacyChecked=false,authSetupInProgress=false;
+const path=(name)=>collection(db,"farms",farmId,name), ref=(name,id)=>doc(db,"farms",farmId,name,id);
+const cash=n=>"₦"+Number(n||0).toLocaleString("en-NG",{maximumFractionDigits:2});
+const today=()=>{let d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function notice(id,text,type="error"){let e=$(id);e.textContent=text;e.className="msg "+type}
+function clear(id){let e=$(id);e.textContent="";e.className="msg"}
+function stop(){unsubs.forEach(f=>f());unsubs=[]}
+function toggle(form,button){$(form).classList.toggle("hidden");$(button).classList.toggle("hidden")}
+function close(form,button){$(form).reset();$(form).classList.add("hidden");$(button).classList.remove("hidden")}
+function go(page){if(page==="finance"&&role!=="owner")page="home";document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));$(page).classList.remove("hidden");document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x.dataset.page===page));window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>go(b.dataset.page));
+function farmCol(name){return path(name)}
+function renderSelect(id,items,placeholder,labelFn){let s=$(id),old=s.value;s.innerHTML=`<option value="">${esc(placeholder)}</option>`+items.map(x=>`<option value="${esc(x.id)}">${esc(labelFn(x))}</option>`).join("");if(items.some(x=>x.id===old))s.value=old}
+function liveCount(penId){return batches.filter(b=>!penId||b.penId===penId).reduce((s,b)=>s+Number(b.currentBirds??b.quantity??0),0)}
+function expensesTotal(){return logs.reduce((s,l)=>s+Number(l.dailyExpenses||0)+Number(l.feedCost||0),0)+expenses.reduce((s,x)=>s+Number(x.amount||0),0)+batches.reduce((s,b)=>s+Number(b.quantity||0)*Number(b.costPerBird||0),0)}
+function revenueTotal(){return sales.reduce((s,x)=>s+Number(x.totalAmount||0),0)}
+function stockValue(){return stock.reduce((s,x)=>s+Number(x.remainingQty||0)*Number(x.unitCost||0),0)}
+function render(){
+ $("sPens").textContent=pens.filter(p=>p.status!=="Closed").length;$("sBatches").textContent=batches.length;$("sBirds").textContent=liveCount().toLocaleString();$("sStock").textContent=cash(stockValue());$("sLogs").textContent=logs.length;
+ if(role==="owner"){$("sRevenue").textContent=cash(revenueTotal());$("sCosts").textContent=cash(expensesTotal());$("sProfit").textContent=cash(revenueTotal()-expensesTotal());$("finRevenue").textContent=cash(revenueTotal());$("finCosts").textContent=cash(expensesTotal());$("finNet").textContent=cash(revenueTotal()-expensesTotal())}
+ $("pensList").innerHTML=pens.length?pens.map(p=>`<div class="record"><strong>🏠 ${esc(p.name)} <span class="badge">${esc(p.status||"Active")}</span></strong><small>${esc(p.birdType||"")} · Live birds: ${liveCount(p.id).toLocaleString()} · Opening: ${Number(p.openingStock||0).toLocaleString()}<br>Capacity: ${Number(p.capacity||0).toLocaleString()} · Stocked: ${esc(p.stockingDate||"")}</small></div>`).join(""):'<div class="empty">No pens created yet.</div>';
+ $("batchesList").innerHTML=batches.length?batches.map(b=>`<div class="record"><strong>🐣 ${esc(b.name)}</strong><small>${esc(b.birdType)} · ${esc(pens.find(p=>p.id===b.penId)?.name||"Pen")}<br>Opening birds: ${Number(b.quantity||0).toLocaleString()} · Current birds: ${Number(b.currentBirds??b.quantity??0).toLocaleString()}<br>Arrival: ${esc(b.stockingDate||"")}</small></div>`).join(""):'<div class="empty">No batches registered.</div>';
+ $("stockCount").textContent=stock.length;$("stockTotal").textContent=cash(stockValue());
+ $("stockList").innerHTML=stock.length?stock.map(x=>`<div class="record"><strong>${esc(x.itemName)} <span class="badge">${esc(x.category)}</span></strong><small>Remaining: ${Number(x.remainingQty||0)} ${esc(x.unit)} · Unit cost: ${cash(x.unitCost)}<br>Purchased: ${esc(x.purchaseDate)}</small></div>`).join(""):'<div class="empty">No store purchases recorded.</div>';
+ $("logsList").innerHTML=logs.length?[...logs].sort((a,b)=>(b.date||"").localeCompare(a.date||"")).map(l=>`<div class="record"><strong>📅 ${esc(l.date)} · ${esc(l.penName||"Pen")}</strong><small>Mortality: ${Number(l.mortality||0)} · Feed: ${Number(l.feedQty||0)} ${esc(l.feedUnit||"")} (${esc(l.feedCondition||"not rated")}) · Water: ${esc(l.water||"")}<br>Egg crates: ${Number(l.eggCrates||0)} · Broken eggs: ${Number(l.brokenEggs||0)} · Other expenses: ${cash(l.dailyExpenses)}<br>Feed consumed cost: ${cash(l.feedCost)}<br>${esc(l.notes||"")}</small></div>`).join(""):'<div class="empty">No daily records yet.</div>';
+ const expenseHtml=expenses.map(x=>`<div class="record"><strong>🔴 ${esc(x.description)} — ${cash(x.amount)}</strong><small>${esc(x.category)} · ${esc(x.date)}</small></div>`).join("");
+ $("salesList").innerHTML=(sales.length?[...sales].sort((a,b)=>(b.date||"").localeCompare(a.date||"")).map(x=>`<div class="record"><strong>${esc(x.saleType)} — ${cash(x.totalAmount)}</strong><small>${Number(x.quantity)} × ${cash(x.unitPrice)} · ${esc(x.date)} · ${esc(x.paymentStatus)}<br>Buyer: ${esc(x.buyer||"Not entered")}</small></div>` ).join(""):'<div class="empty">No sales recorded.</div>')+expenseHtml;
+ renderSelect("batchPen",pens,"Choose pen",x=>x.name);renderSelect("logPen",pens,"Choose pen",x=>x.name);renderSelect("salePen",pens,"Choose pen",x=>x.name);
+ renderSelect("logBatch",batches,"Choose batch",x=>x.name+" ("+(x.currentBirds??x.quantity)+" birds)");renderSelect("saleBatch",batches,"Select batch",x=>x.name+" ("+(x.currentBirds??x.quantity)+" birds)");
+ renderSelect("logFeed",stock.filter(x=>x.category==="Feed"&&Number(x.remainingQty)>0),"No feed stock deduction",x=>`${x.itemName} — ${x.remainingQty} ${x.unit}`);
+ const alerts=[];
+ logs.forEach(l=>{const ageDays=(Date.now()-new Date(String(l.date||"")+"T23:59:59").getTime())/86400000;if(!Number.isFinite(ageDays)||ageDays>2||ageDays<0)return;const pen=pens.find(p=>p.id===l.penId);const birds=Number(pen?liveCount(pen.id):0);if(l.water==="Low")alerts.push(`${l.penName}: low water recorded (${l.date})`);if(l.feedCondition==="Low")alerts.push(`${l.penName}: low feed intake recorded (${l.date})`);if(Number(l.mortality||0)>0&&birds+Number(l.mortality)>0&&Number(l.mortality)/(birds+Number(l.mortality))>0.0015)alerts.push(`${l.penName}: mortality above 0.15% (${l.date})`)});
+ $("healthAlerts").innerHTML=alerts.length?`<div class="alert"><b>⚠️ Farm health warning</b><br>${alerts.map(esc).join("<br>")}<br>Check affected birds and contact a poultry veterinarian when illness is suspected.</div>`:"";
+}
+function subscribe(name,setter){const stopFn=onSnapshot(farmCol(name),snap=>{setter(snap.docs.map(d=>({id:d.id,...d.data()})));render()},err=>notice("appMsg",`Cannot load ${name}: ${err.message}`));unsubs.push(stopFn)}
+async function start(){
+ stop();pens=[];batches=[];stock=[];logs=[];sales=[];expenses=[];
+ $("farmLabel").textContent=profile?.farmName||"Farm workspace";$("welcome").textContent=(user.displayName?user.displayName+"'s ":"")+"Farm Dashboard";$("roleLabel").textContent=role.toUpperCase();$("roleBadge").textContent=role.toUpperCase();
+ document.querySelectorAll(".owner").forEach(e=>e.classList.toggle("hidden",role!=="owner"));$("financeTab").classList.toggle("hidden",role!=="owner");$("finance").querySelector(".owner").classList.toggle("hidden",role!=="owner");$("finance").querySelector(".attendantFinance").classList.toggle("hidden",role==="owner");
+ if(role!=="owner")document.querySelectorAll(".stat.owner").forEach(e=>e.classList.add("hidden"));else document.querySelectorAll(".stat.owner").forEach(e=>e.classList.remove("hidden"));
+ subscribe("pens",v=>pens=v);subscribe("batches",v=>batches=v);subscribe("store_inventory",v=>stock=v);subscribe("daily_logs",v=>logs=v);if(role==="owner"){subscribe("sales",v=>sales=v);subscribe("expenses",v=>expenses=v);}
+ $("logDate").value=$("saleDate").value=$("stockDate").value=today();go("home");
+}
+async function createOwnerFarm(u,name){
+ const fid=doc(collection(db,"farms")).id;
+ await setDoc(doc(db,"farms",fid),{name:name+"'s Poultry Farm",ownerUid:u.uid,createdAt:serverTimestamp()});
+ await setDoc(doc(db,"farms",fid,"members",u.uid),{uid:u.uid,role:"owner",name,email:u.email,joinedAt:serverTimestamp()});
+ await setDoc(doc(db,"users",u.uid),{farmId:fid,role:"owner",name,email:u.email,createdAt:serverTimestamp()});
+ return {farmId:fid,role:"owner",name};
+}
+async function joinFarm(u,code,name){
+ const codeId=code.trim().toUpperCase(),invite=await getDoc(doc(db,"farm_invites",codeId));
+ if(!invite.exists())throw new Error("That invite code is invalid or has expired.");
+ const data=invite.data();if(data.used)throw new Error("That invite code has already been used.");
+ if(data.expiresAt?.toMillis&&data.expiresAt.toMillis()<Date.now())throw new Error("That invite code has expired.");
+ const fid=data.farmId;
+ await runTransaction(db,async tx=>{
+  const invRef=doc(db,"farm_invites",codeId),fresh=await tx.get(invRef);
+  if(!fresh.exists()||fresh.data().used)throw new Error("This invite code has already been used.");
+  tx.update(invRef,{used:true,usedBy:u.uid,usedAt:serverTimestamp()});
+  tx.set(doc(db,"farms",fid,"members",u.uid),{uid:u.uid,role:"attendant",name,email:u.email,inviteCode:codeId,joinedAt:serverTimestamp()});
+  tx.set(doc(db,"users",u.uid),{farmId:fid,role:"attendant",name,email:u.email,createdAt:serverTimestamp()});
+ });
+ return {farmId:fid,role:"attendant",name};
+}
+async function migrateLegacy(u,profileData){
+ // Copy old personal collections once, preserving document IDs. Existing legacy data is not deleted.
+ const marker=doc(db,"users",u.uid,"migration","v1"),mark=await getDoc(marker);if(mark.exists())return;
+ const mapping=[["pens","pens"],["batches","batches"],["daily_logs","daily_logs"],["store_items","store_inventory"]];
+ for(const [oldName,newName] of mapping){
+  const oldSnap=await getDocs(collection(db,"users",u.uid,oldName));
+  for(let i=0;i<oldSnap.docs.length;i+=400){
+   const batch=writeBatch(db);
+   oldSnap.docs.slice(i,i+400).forEach(d=>{
+    let data={...d.data()};
+    if(oldName==="store_items")data={itemName:data.name||data.itemName,category:data.category||"Other",quantity:Number(data.quantity||0),remainingQty:Number(data.remainingQty??data.quantity??0),unit:data.unit||"units",unitCost:Number(data.unitCost||0),purchaseDate:data.date||data.purchaseDate||""};
+    if(oldName==="finance")data={saleType:data.category||"Other Income",quantity:1,unitPrice:Number(data.amount||0),totalAmount:Number(data.amount||0),date:data.date||"",paymentStatus:"Paid",buyer:data.description||"",legacyType:data.type};
+    if(oldName==="batches")data={...data,currentBirds:Number(data.currentBirds??data.quantity??0),birdType:data.type||data.birdType||"Other",stockingDate:data.arrivalDate||data.stockingDate||""};
+    if(oldName==="daily_logs")data={...data,feedQty:Number(data.feedBags||0),feedUnit:data.feedUnit||"bags",water:data.waterIntake||data.water||"Normal",eggCrates:Number(data.goodEggs||0),feedCost:Number(data.feedCost||0),notes:data.healthNotes||data.notes||""};
+    batch.set(doc(db,"farms",farmId,newName,d.id),data,{merge:true});
+   });
+   await batch.commit();
+  }
+ }
+ await setDoc(marker,{completedAt:serverTimestamp(),source:"legacy users subcollections"});
+}
+async function loadUser(u){
+ user=u;let p=await getDoc(doc(db,"users",u.uid));
+ if(p.exists()&&p.data().farmId){
+  profile=p.data();farmId=profile.farmId;
+  let member=await getDoc(doc(db,"farms",farmId,"members",u.uid));
+  if(!member.exists())throw new Error("Your farm membership is missing. Ask the farm owner to restore your access.");
+  role=member.data().role;
+ }else{
+  // Existing accounts are treated as the owner of a new shared workspace, then old records are copied.
+  profile=await createOwnerFarm(u,u.displayName||u.email.split("@")[0]);farmId=profile.farmId;role="owner";
+  try{await migrateLegacy(u,profile)}catch(err){notice("appMsg","Your farm was created, but old records could not all be copied yet: "+err.message)}
+ }
+ $("authScreen").classList.add("hidden");$("appScreen").classList.remove("hidden");clear("appMsg");await start();
+}
+let registering=false;
+$("switchAuth").onclick=()=>{registering=!registering;$("authTitle").textContent=registering?"Create account":"Welcome back";$("authDesc").textContent=registering?"Create a new farm or join an existing farm using an invite code.":"Sign in to your farm workspace.";$("nameWrap").classList.toggle("hidden",!registering);$("inviteWrap").classList.toggle("hidden",!registering);$("fullName").required=registering;$("switchLabel").textContent=registering?"Already registered?":"New farm owner?";$("switchAuth").textContent=registering?"Sign in":"Create account";$("authSubmit").textContent=registering?"Create account":"Sign In";clear("authMsg")};
+$("authForm").onsubmit=async e=>{e.preventDefault();clear("authMsg");const btn=$("authSubmit");btn.disabled=true;btn.textContent=registering?"Creating…":"Signing in…";
+ try{const email=$("email").value.trim(),password=$("password").value,name=$("fullName").value.trim();if(registering){if(!name)throw new Error("Enter your full name.");authSetupInProgress=true;const credential=await createUserWithEmailAndPassword(auth,email,password);try{await updateProfile(credential.user,{displayName:name});if($("inviteCode").value.trim())await joinFarm(credential.user,$("inviteCode").value,name);else await createOwnerFarm(credential.user,name);authSetupInProgress=false;await loadUser(credential.user)}catch(setupError){await signOut(auth);authSetupInProgress=false;throw setupError}}else await signInWithEmailAndPassword(auth,email,password)}
+ catch(err){authSetupInProgress=false;notice("authMsg",err.message||"Could not complete sign in.")}finally{btn.disabled=false;btn.textContent=registering?"Create account":"Sign In"}};
+onAuthStateChanged(auth,async u=>{if(authSetupInProgress)return;if(!u){stop();user=null;farmId=null;role=null;$("appScreen").classList.add("hidden");$("authScreen").classList.remove("hidden");return}try{await loadUser(u)}catch(err){notice("authMsg","Could not open your farm: "+err.message)}});
+$("logout").onclick=async()=>{stop();await signOut(auth)};
+
+$("showPen").onclick=()=>toggle("penForm","showPen");$("cancelPen").onclick=()=>close("penForm","showPen");
+$("penForm").onsubmit=async e=>{e.preventDefault();try{const openingStock=Number($("penOpening").value),costPerBird=Number($("penCost").value);if(!Number.isInteger(openingStock)||openingStock<1||costPerBird<0)throw Error("Enter valid bird count and cost.");const penRef=doc(path("pens")),batchRef=doc(path("batches")),penName=$("penName").value.trim(),birdType=$("penType").value,stockingDate=$("penDate").value;await runTransaction(db,async tx=>{tx.set(penRef,{name:penName,birdType,openingStock,capacity:openingStock,costPerBird,stockingDate,status:"Active",createdAt:serverTimestamp()});tx.set(batchRef,{name:"Initial "+birdType+" stock",birdType,penId:penRef.id,quantity:openingStock,currentBirds:openingStock,costPerBird,stockingDate,createdAt:serverTimestamp()})});close("penForm","showPen");notice("appMsg","Pen and opening bird batch saved.","ok")}catch(err){notice("appMsg",err.message)}};
+$("showBatch").onclick=()=>toggle("batchForm","showBatch");$("cancelBatch").onclick=()=>close("batchForm","showBatch");
+$("batchForm").onsubmit=async e=>{e.preventDefault();try{const qty=Number($("batchQty").value),penId=$("batchPen").value;if(!Number.isInteger(qty)||qty<1||!penId)throw Error("Choose a pen and enter a valid opening bird count.");await addDoc(path("batches"),{name:$("batchName").value.trim(),birdType:$("batchType").value,penId,quantity:qty,currentBirds:qty,costPerBird:Number($("batchCost").value||0),stockingDate:$("batchDate").value,createdAt:serverTimestamp()});close("batchForm","showBatch");notice("appMsg","Bird batch registered.","ok")}catch(err){notice("appMsg",err.message)}};
+$("showStock").onclick=()=>toggle("stockForm","showStock");$("cancelStock").onclick=()=>close("stockForm","showStock");
+$("stockForm").onsubmit=async e=>{e.preventDefault();try{if(role!=="owner")throw Error("Only the owner can add stock.");const qty=Number($("stockQty").value),unitCost=Number($("stockUnitCost").value);if(qty<=0||unitCost<0)throw Error("Enter a valid quantity and unit cost.");await addDoc(path("store_inventory"),{itemName:$("stockName").value.trim(),category:$("stockCategory").value,quantity:qty,remainingQty:qty,unit:$("stockUnit").value.trim(),unitCost,purchaseDate:$("stockDate").value,createdAt:serverTimestamp()});close("stockForm","showStock");notice("appMsg","Store purchase saved.","ok")}catch(err){notice("appMsg",err.message)}};
+$("showLog").onclick=()=>toggle("logForm","showLog");$("cancelLog").onclick=()=>close("logForm","showLog");
+$("logForm").onsubmit=async e=>{e.preventDefault();try{
+ const penId=$("logPen").value,pen=pens.find(p=>p.id===penId),batchId=$("logBatch").value,batch=batches.find(b=>b.id===batchId),mortality=Number($("logMortality").value),feedId=$("logFeed").value,feedQty=Number($("logFeedQty").value),other=Number($("logExpense").value);
+ if(!pen)throw Error("Select a pen.");if(!Number.isInteger(mortality)||mortality<0||feedQty<0||other<0)throw Error("Check mortality, feed and expense values.");if(mortality>0&&(!batch||batch.penId!==penId))throw Error("Select a batch in the chosen pen to deduct mortality accurately.");if(batch&&batch.penId!==penId)throw Error("The selected batch does not belong to this pen.");
+ if(batch&&mortality>Number(batch.currentBirds??batch.quantity))throw Error("Mortality cannot exceed the selected batch's current birds.");
+ const logRef=doc(path("daily_logs")),feedRef=feedId?ref("store_inventory",feedId):null,batchRef=batch?ref("batches",batch.id):null;
+ await runTransaction(db,async tx=>{
+  let feedData=null,batchData=null;
+  if(feedRef){const snap=await tx.get(feedRef);if(!snap.exists())throw Error("Selected feed item no longer exists.");feedData=snap.data();if(feedQty>Number(feedData.remainingQty||0))throw Error("Not enough feed stock remaining.");}
+  if(batchRef){const snap=await tx.get(batchRef);if(!snap.exists())throw Error("Selected batch no longer exists.");batchData=snap.data();if(mortality>Number(batchData.currentBirds??batchData.quantity))throw Error("Not enough birds remain in this batch.");}
+  const feedCost=feedData?feedQty*Number(feedData.unitCost||0):0;
+  if(feedRef)tx.update(feedRef,{remainingQty:Number(feedData.remainingQty)-feedQty,updatedAt:serverTimestamp()});
+  if(batchRef&&mortality)tx.update(batchRef,{currentBirds:Number(batchData.currentBirds??batchData.quantity)-mortality,updatedAt:serverTimestamp()});
+  tx.set(logRef,{date:$("logDate").value,penId,penName:pen.name,batchId:batch?.id||"",batchName:batch?.name||"",mortality,feedItemId:feedId,feedItemName:feedData?.itemName||"",feedQty,feedUnit:feedData?.unit||"unlinked",feedCost,water:$("logWater").value,feedCondition:$("logFeedCondition").value,eggCrates:Number($("logEggs").value||0),brokenEggs:Number($("logBroken").value||0),dailyExpenses:other,notes:$("logNotes").value.trim(),createdAt:serverTimestamp()});
+ });
+ close("logForm","showLog");notice("appMsg","Daily log saved. Stock and bird counts were updated together.","ok");
+ }catch(err){notice("appMsg",err.message)}};
+$("showExpense").onclick=()=>toggle("expenseForm","showExpense");$("cancelExpense").onclick=()=>close("expenseForm","showExpense");
+$("expenseForm").onsubmit=async e=>{e.preventDefault();try{if(role!=="owner")throw Error("Only the owner can record expenses.");const amount=Number($("expenseAmount").value);if(!Number.isFinite(amount)||amount<=0)throw Error("Enter a valid expense amount.");await addDoc(path("expenses"),{category:$("expenseCategory").value,description:$("expenseDescription").value.trim(),amount,date:$("expenseDate").value||today(),createdAt:serverTimestamp()});close("expenseForm","showExpense");notice("appMsg","Expense saved.","ok")}catch(err){notice("appMsg",err.message)}};
+$("showSale").onclick=()=>toggle("saleForm","showSale");$("cancelSale").onclick=()=>close("saleForm","showSale");
+$("saleType").onchange=()=>{$("saleBatch").required=$("saleType").value==="Live Birds"};
+$("saleForm").onsubmit=async e=>{e.preventDefault();try{
+ const type=$("saleType").value,qty=Number($("saleQty").value),price=Number($("salePrice").value),batchId=$("saleBatch").value,batch=batches.find(b=>b.id===batchId),penId=$("salePen").value;
+ if(qty<=0||price<0)throw Error("Enter a valid quantity and unit price.");if(type==="Live Birds"&&(!batch||batch.penId!==penId))throw Error("Choose the correct pen and batch for a live bird sale.");if(type==="Live Birds"&&(!Number.isInteger(qty)||qty>Number(batch.currentBirds??batch.quantity)))throw Error("Sale quantity must be a whole number and cannot exceed current birds.");
+ const saleRef=doc(path("sales")),batchRef=batch?ref("batches",batch.id):null;
+ await runTransaction(db,async tx=>{let bd=null;if(type==="Live Birds"){const snap=await tx.get(batchRef);if(!snap.exists())throw Error("Batch no longer exists.");bd=snap.data();if(qty>Number(bd.currentBirds??bd.quantity))throw Error("Not enough birds remain.");}
+  if(type==="Live Birds")tx.update(batchRef,{currentBirds:Number(bd.currentBirds??bd.quantity)-qty,updatedAt:serverTimestamp()});
+  tx.set(saleRef,{saleType:type,penId:penId||"",batchId:batchId||"",quantity:qty,unitPrice:price,totalAmount:qty*price,buyer:$("saleBuyer").value.trim(),paymentStatus:$("salePayment").value,date:$("saleDate").value,createdAt:serverTimestamp()});
+ });
+ close("saleForm","showSale");notice("appMsg","Sale saved successfully.","ok");
+ }catch(err){notice("appMsg",err.message)}};
+$("makeInvite").onclick=async()=>{try{const code=Array.from(crypto.getRandomValues(new Uint8Array(5))).map(x=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[x%32]).join("");const expires=new Date(Date.now()+48*60*60*1000);await setDoc(doc(db,"farm_invites",code),{farmId,ownerUid:user.uid,used:false,expiresAt:expires,createdAt:serverTimestamp()});$("inviteResult").classList.remove("hidden");$("inviteResult").innerHTML=`<strong>Invite code: ${code}</strong><small>Expires in 48 hours. Share privately with one attendant.</small><button id="copyInvite" class="btn secondary" style="margin-top:8px">Copy code</button>`;$("copyInvite").onclick=()=>navigator.clipboard?.writeText(code)}catch(err){notice("appMsg","Could not create invite: "+err.message)}};
+$("checkSymptoms").onclick=()=>{const chosen=[...document.querySelectorAll("#symptoms input:checked")].map(x=>x.value);if(!chosen.length){$("symptomResult").textContent="Select at least one sign.";return}let hints=[];if(chosen.includes("Bloody droppings"))hints.push("Coccidiosis is one possible cause of bloody droppings.");if(chosen.includes("Gasping or coughing"))hints.push("Respiratory infections such as CRD or Newcastle disease are possible causes.");if(chosen.includes("Greenish diarrhoea")||chosen.includes("Swollen head"))hints.push("Newcastle disease and other serious infections may cause these signs.");if(chosen.includes("Sudden egg drop"))hints.push("Stress, nutrition problems and infectious disease can reduce egg production.");$("symptomResult").textContent=hints.join(" ")+" These signs are not enough to diagnose disease. Isolate affected birds and contact a poultry veterinarian urgently."};
+$("whatsapp").onclick=()=>{const date=today(),todays=logs.filter(l=>l.date===date),mort=todays.reduce((s,l)=>s+Number(l.mortality||0),0),feed=todays.reduce((s,l)=>s+Number(l.feedQty||0),0),eggs=todays.reduce((s,l)=>s+Number(l.eggCrates||0),0);let text=`SellMate Poultry Daily Summary\nDate: ${date}\nLive birds: ${liveCount()}\nToday's mortality: ${mort}\nFeed used: ${feed}\nEgg crates: ${eggs}`;if(role==="owner")text+=`\nToday's sales: ${cash(sales.filter(x=>x.date===date).reduce((s,x)=>s+Number(x.totalAmount||0),0))}\nNet operating result to date: ${cash(revenueTotal()-expensesTotal())}`;location.href="https://wa.me/?text="+encodeURIComponent(text)};
+</script>
+</body></html>
